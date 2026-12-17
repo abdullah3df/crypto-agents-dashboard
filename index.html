@@ -617,7 +617,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 'use strict';
 var OFFICIAL={TAO:'Bittensor',FET:'Artificial Superintelligence Alliance',NEAR:'NEAR Protocol',AKT:'Akash Network',BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LINK:'Chainlink',AVAX:'Avalanche',DOT:'Polkadot',LTC:'Litecoin',BCH:'Bitcoin Cash',UNI:'Uniswap',ATOM:'Cosmos',XLM:'Stellar',FIL:'Filecoin',ARB:'Arbitrum',OP:'Optimism',INJ:'Injective',SUI:'Sui',APT:'Aptos',RENDER:'Render',GRT:'The Graph',AAVE:'Aave',MATIC:'Polygon',POL:'Polygon'};
 var GLYPH={TAO:'τ',BTC:'₿',ETH:'Ξ',ADA:'₳',DOGE:'Ð',LTC:'Ł'};
-var DECISION={enter_paper:'دخول اختباري',enter:'دخول اختباري',buy:'شراء اختباري',hold:'احتفاظ',wait:'انتظار',watch:'مراقبة',no_entry:'لا دخول',exit:'خروج بعد موافقة عبدالله',sell:'بيع بعد موافقة عبدالله'};
+var DECISION={enter_paper:'دخول اختباري',enter:'دخول اختباري',buy:'شراء اختباري',hold:'احتفاظ',hold_paper:'احتفاظ',exit_paper_after_approval:'خروج بعد موافقة عبدالله',wait:'انتظار',watch:'مراقبة',no_entry:'لا دخول',exit:'خروج بعد موافقة عبدالله',sell:'بيع بعد موافقة عبدالله'};
 function E(v){v=v==null?'':String(v);if(typeof esc==='function')return esc(v);return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function pick(s,keys){for(var i=0;i<keys.length;i++){var v=s[keys[i]];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';}
 function txt(v){if(v==null||v==='')return 'غير محدد بعد';if(Array.isArray(v))return v.map(function(x){return typeof x==='object'?(x.name||x.title||x.url||JSON.stringify(x)):x;}).join('، ')||'غير محدد بعد';if(typeof v==='object')return v.name||v.title||v.url||JSON.stringify(v);return String(v);}
@@ -633,10 +633,10 @@ var sym=String(pick(s,['coin','symbol','ticker'])||'').trim().toUpperCase();
 var officialName=String(pick(s,['official_name','name_en','full_name'])||OFFICIAL[sym]||sym||'غير محدد بعد');
 var official=sym&&officialName!==sym?officialName+' ('+sym+')':officialName;
 var glyph=GLYPH[sym]||sym.slice(0,4)||'؟';
-var action=String(pick(s,['action','_action','decision'])||'');
+var action=String(pick(s,['_action','action','decision'])||'');
 var decision=DECISION[action]||(typeof ACTION!=='undefined'&&typeof ACTION[action]==='string'?ACTION[action]:'')||txt(action);
 var rawStatus=String(pick(s,['status','state'])||'').toLowerCase();
-var status=rawStatus==='open'||action==='hold'||action==='enter_paper'||action==='enter'||action==='buy'?'مفتوحة':(rawStatus==='closed'||action==='no_entry'?'مغلقة':(action==='wait'?'بانتظار الشرط':'مراقبة'));
+var status=rawStatus==='open'||action==='hold'||action==='hold_paper'||action==='exit_paper_after_approval'||action==='enter_paper'||action==='enter'||action==='buy'?'مفتوحة':(rawStatus==='closed'||action==='no_entry'?'مغلقة':(action==='wait'?'بانتظار الشرط':'مراقبة'));
 var entryRaw=pick(s,['_entry','entry_zone','entry','entry_price']);
 var exitRaw=pick(s,['_exit','exit_plan','exit','exit_price']);
 var stopRaw=pick(s,['_stop','stop_loss','stop','sl']);
@@ -646,12 +646,12 @@ var nowRaw=pick(s,['price_now','current_price','price','last_price']);
 var entryN=num(entryRaw),stopN=num(stopRaw),targetN=isFinite(num(tp1Raw))?num(tp1Raw):num(exitRaw),nowN=num(nowRaw);
 var conf=pct(pick(s,['_conf','confidence_score','confidence']));
 var risk=pct(pick(s,['_risk','risk_score','risk']));
-var modeKey=String(pick(s,['mode','_mode'])||'');
+var modeKey=String(pick(s,['_mode','mode'])||'');
 var modeLabel=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
-var typeLabel=String(pick(s,['type','signal_type','trade_type','category'])||'');
+var typeRaw=String(pick(s,['type','signal_type','trade_type','category'])||'');var typeLabel={opportunity:'فرصة',alert:'تنبيه',news:'خبر',stock:'سهم',stocks:'أسهم'}[typeRaw]||typeRaw;
 var kind=[modeLabel,typeLabel].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).join(' — ');
 var volParts=[];
-[['volume_24h','حجم 24 ساعة'],['volume','الفوليوم'],['volume_change_24h','تغير الفوليوم 24 ساعة'],['volume_ratio','نسبة الفوليوم'],['liquidity','السيولة'],['market_cap','القيمة السوقية']].forEach(function(p){if(s[p[0]]!==undefined&&s[p[0]]!==null&&String(s[p[0]]).trim()!=='')volParts.push(p[1]+': '+txt(s[p[0]]));});
+[['volume_level','مستوى الفوليوم'],['volume_change_percent','تغير الفوليوم %'],['volume_24h','حجم 24 ساعة'],['volume','الفوليوم'],['volume_change_24h','تغير الفوليوم 24 ساعة'],['volume_ratio','نسبة الفوليوم'],['liquidity','السيولة'],['market_cap','القيمة السوقية']].forEach(function(p){if(s[p[0]]!==undefined&&s[p[0]]!==null&&String(s[p[0]]).trim()!=='')volParts.push(p[1]+': '+txt(s[p[0]]));});
 var timeRaw=pick(s,['created_at','time','date','updated_at']);
 var timeTxt='غير محدد بعد';
 if(timeRaw){try{timeTxt=(typeof fmtDate==='function'?fmtDate(timeRaw):String(timeRaw))||String(timeRaw);}catch(e){timeTxt=String(timeRaw);}}
@@ -675,8 +675,8 @@ var details=''
 +row('حالة المخاطرة',E(txt(pick(s,['risk_status']))))
 +row('حكم Muse',E(txt(pick(s,['muse_verdict','verdict']))))
 +row('ملاحظة النقاط',E(txt(pick(s,['score_note']))))
-+row('التقدم',E(txt(pick(s,['progress','progress_note']))))
-+row('الوصف',E(txt(desc)))
++row('التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?E(s.progress_percent+'%'):E(txt(pick(s,['progress','progress_note']))))
++row('العنوان',E(txt(pick(s,['title']))))+row('الوصف',E(txt(desc)))
 +row('المصادر',sourcesHtml(s));
 return '<article class="card signal luxwrap">'
 +'<section class="lux" aria-label="بطاقة '+E(official)+'">'
