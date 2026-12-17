@@ -799,3 +799,114 @@ if(typeof render==='function')render();
 </script>
 
 <style>.lux-decision{margin-left:auto;margin-right:0}</style>
+
+<style>
+.lux{border-radius:20px;padding:12px 16px;gap:5px;background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(135deg,#0d2b52,#081a33 55%,#061527)}
+.lux-name h3{direction:ltr;unicode-bidi:isolate;text-align:right;font-size:21px;color:#fff}
+.lux-name h3 .sym{color:#fff}
+.lux-sub{color:#9fb3c8;font-size:15px;text-align:right}
+.lux-copy{background:rgba(6,21,39,.72);border:1px solid #c9a24d;border-radius:10px}
+.lux-coin{width:56px;height:56px;border:5px solid #d9a93f;background:radial-gradient(circle at 35% 30%,#12345e,#081a33 70%);color:#f2c14e;font-size:30px;box-shadow:inset 0 0 0 2px rgba(242,193,78,.55),0 6px 14px rgba(0,0,0,.4)}
+.lux-coin.len3{font-size:16px}.lux-coin.len4{font-size:14px}
+.lux-status{border:0;background:none;padding:0;font-size:16px;color:#35d07f;display:flex;align-items:center;gap:6px}
+.lux-status .dot{width:9px;height:9px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}
+.lux-status.wait{color:#f2c14e}.lux-status.wait .dot{background:#f2c14e;box-shadow:0 0 8px #f2c14e}
+.lux-status.closed{color:#ff7a7a}.lux-status.closed .dot{background:#ff7a7a;box-shadow:0 0 8px #ff7a7a}
+.lux-decision{border-right:3px solid #d9a93f;padding-right:12px}
+.lux-decision small{font-size:14px;color:#9fb3c8}.lux-decision strong{font-size:32px;color:#fff}
+.lux-path{height:26px}.lux-path svg{height:26px}.lux-path .none{color:#7d93ab;font-size:14px}
+.lux-prices{padding:5px 0;gap:0}
+.lux-price{display:block;text-align:center;padding:0 6px}
+.lux-price+.lux-price{border-left:1px solid rgba(255,255,255,.14)}
+.lux-price span{display:block;font-size:14px;line-height:1.3}
+.lux-price.stop span{color:#ff7a7a}.lux-price.entry span{color:#f2c14e}.lux-price.target span{color:#35d07f}
+.lux-price b{display:block;font-size:18px;color:#fff;line-height:1.35;white-space:nowrap}
+.lux-foot{border-top:1px solid rgba(255,255,255,.14);padding-top:2px}
+.lux-meter{font-size:16px;color:#e8f0f8}
+.lux-details-btn{border:0;background:none;color:#54c8f5;padding:6px 2px}
+.lux-details dl{display:block}
+.lux-cond{border-right:3px solid #54c8f5;background:rgba(84,200,245,.08);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.lux-cond dt{color:#54c8f5;font-weight:900}.lux-cond dd{margin:4px 0 0;line-height:1.6}
+.lux-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.lux-grid .lux-row{display:block;border:0;padding:0}
+.lux-grid dt{color:#ffd97a;font-size:14px;font-weight:800}
+.lux-grid dd{margin:2px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.lux-grid .wide{grid-column:1/-1}
+@media(max-width:767px){.topbar{position:relative;top:auto}}
+@media(max-width:359px){.lux{padding:10px 12px}.lux-coin{width:50px;height:50px;font-size:26px}.lux-decision strong{font-size:27px}.lux-price b{font-size:16px}.lux-meter{font-size:14px}.lux-name h3{font-size:19px}}
+</style>
+<script>
+(function(){
+var NAMES={TAO:'Bittensor',FET:'Artificial Superintelligence Alliance',NEAR:'NEAR Protocol',AKT:'Akash Network',BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LINK:'Chainlink',AVAX:'Avalanche',DOT:'Polkadot',LTC:'Litecoin'};
+var GLYPH={TAO:'τ',BTC:'₿',ETH:'Ξ',ADA:'₳',DOGE:'Ð',LTC:'Ł'};
+var DEC={enter_paper:'دخول اختباري',hold_paper:'احتفاظ',hold:'احتفاظ',wait:'انتظار',watch:'مراقبة',no_entry:'لا دخول',exit_paper_after_approval:'خروج بعد موافقة عبدالله'};
+function E(v){return esc(v==null?'':String(v));}
+function pick(s,ks){for(var i=0;i<ks.length;i++){var v=s[ks[i]];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';}
+function txt(v){if(v==null||v==='')return 'غير محدد';if(Array.isArray(v))return v.map(function(x){return typeof x==='object'?(x.name||x.title||x.url||''):x;}).join('، ')||'غير محدد';if(typeof v==='object')return v.name||v.title||v.url||'غير محدد';return String(v);}
+function num(v){if(typeof v==='number')return v;var m=String(v==null?'':v).replace(/,/g,'').match(/-?[0-9]+(\.[0-9]+)?/);return m?parseFloat(m[0]):NaN;}
+function money(n){if(!isFinite(n))return '—';var d=n>=1?2:(n>=0.01?4:6);return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(v){var n=num(v);return isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):null;}
+function path(vals){
+var v=vals.filter(function(x){return isFinite(x)&&x>0;});
+if(v.length<3)return '<svg viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true"><line x1="8" y1="18" x2="312" y2="18" stroke="#54687c" stroke-width="2" stroke-dasharray="4 6"/></svg>';
+var lg=v.map(Math.log);var mn=Math.min.apply(null,lg);var mx=Math.max.apply(null,lg);
+if(mx===mn)return '<svg viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true"><line x1="8" y1="18" x2="312" y2="18" stroke="#54687c" stroke-width="2" stroke-dasharray="4 6"/></svg>';
+var pts=v.map(function(x,i){return (8+i*(304/(v.length-1))).toFixed(1)+','+(21-((Math.log(x)-mn)/(mx-mn))*16).toFixed(1);});
+var cols=['#ff5f57','#f2c14e','#54c8f5','#35d07f'];
+var dots=pts.map(function(p,i){var a=p.split(',');var c=cols[Math.min(i,3)];return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.5" fill="#081a33" stroke="'+c+'" stroke-width="2.5"/>';}).join('');
+return '<svg viewBox="0 0 320 26" preserveAspectRatio="none" role="img" aria-label="مسار السعر"><defs><linearGradient id="luxg" x1="0" x2="1"><stop offset="0" stop-color="#ff5f57"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#35d07f"/></linearGradient></defs><polyline points="'+pts.join(' ')+'" fill="none" stroke="url(#luxg)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'</svg>';
+}
+function card(s){
+s=s||{};
+var sym=String(pick(s,['coin','symbol','ticker'])||'').toUpperCase();
+var name=String(pick(s,['official_name','name_en','full_name'])||NAMES[sym]||sym||'غير محدد');
+var official=sym&&name!==sym?name+' ('+sym+')':name;
+var glyph=GLYPH[sym]||sym.slice(0,4)||'؟';
+var action=String(pick(s,['_action','action'])||'');
+var decision=DEC[action]||txt(action);
+var isOpen=(action==='hold_paper'||action==='enter_paper');
+var status=isOpen?'مفتوحة':(action==='wait'?'بانتظار الشرط':(action==='no_entry'?'مغلقة':'مراقبة'));
+var statusCls=isOpen?'':(action==='no_entry'?' closed':' wait');
+var entry=pick(s,['_entry','entry_zone','entry']);
+var exit=pick(s,['_exit','exit_plan','exit']);
+var stop=pick(s,['_stop','stop_loss','stop']);
+var tp1=pick(s,['take_profit_1','tp1','target']);
+var tp2=pick(s,['take_profit_2','tp2']);
+var now=pick(s,['price_now','current_price','price']);
+var target=isFinite(num(tp2))?num(tp2):(isFinite(num(exit))?num(exit):num(tp1));
+var conf=pct(pick(s,['_conf','confidence_score']));
+var risk=pct(pick(s,['_risk','risk_score']));
+var modeKey=String(pick(s,['_mode','mode'])||'');
+var mode=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
+var vol=[];
+if(s.volume_level)vol.push('مستوى الفوليوم: '+txt(s.volume_level));
+if(s.volume_change_percent!==undefined&&s.volume_change_percent!==null)vol.push('تغير الفوليوم: '+txt(s.volume_change_percent)+'%');
+if(s.volume)vol.push('الفوليوم: '+txt(s.volume));
+var timeRaw=pick(s,['created_at','time','date']);
+var timeTxt=timeRaw?String(typeof fmtDate==='function'?fmtDate(timeRaw):timeRaw):'غير محدد';
+var rows=[['هدف 1',tp1],['هدف 2',tp2],['الدخول',entry],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])]];
+var grid=rows.map(function(r){return '<div class="lux-row"><dt>'+E(r[0])+'</dt><dd>'+E(txt(r[1]))+'</dd></div>';}).join('');
+grid+='<div class="lux-row wide"><dt>المصادر</dt><dd>'+E(txt(s.sources))+'</dd></div>';
+var id=E(pick(s,['id'])||sym||'signal');
+var h='';
+h+='<article class="card signal luxwrap">';
+h+='<section class="lux'+(name.length>20?' long-name':'')+'" aria-label="بطاقة '+E(official)+'">';
+h+='<div class="lux-head"><div class="lux-name"><h3 dir="ltr">'+E(official)+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>';
+h+='<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>';
+h+='<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status'+statusCls+'"><span class="dot"></span>'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>';
+h+='<div class="lux-path">'+path([num(stop),num(entry),num(now),target])+'</div>';
+h+='<div class="lux-prices"><div class="lux-price stop"><span>الوقف</span><b>'+E(money(num(stop)))+'</b></div><div class="lux-price entry"><span>الدخول</span><b>'+E(money(num(entry)))+'</b></div><div class="lux-price target"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
+h+='<div class="lux-foot"><span class="lux-meter">الثقة '+(conf===null?'—':'<bdi dir="ltr">'+conf+'%</bdi>')+' • المخاطرة '+(risk===null?'—':'<bdi dir="ltr">'+risk+'%</bdi>')+'</span><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">⌄ اضغط للتفاصيل</button></div>';
+h+='</section>';
+h+='<section class="lux-details" id="det-'+id+'" hidden>';
+h+='<div class="official"><input type="text" readonly dir="ltr" value="'+E(official)+'" aria-label="الاسم الرسمي القابل للنسخ"><button type="button" data-lux-copy="'+E(official)+'">نسخ الاسم</button></div>';
+h+='<dl><div class="lux-cond"><dt>الشرط الحالي</dt><dd>'+E(txt(pick(s,['_cond','condition','trigger'])))+'</dd></div><div class="lux-grid">'+grid+'</div></dl>';
+h+='<p class="lux-warn">اختباري فقط — بلا مال حقيقي، ولا بيع قبل موافقة عبدالله.'+(s.owner_approval?' '+E(txt(s.owner_approval)):'')+'</p>';
+h+='</section></article>';
+return h;
+}
+signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv7'))return;sessionStorage.setItem('swv7','1');}catch(e){}done=true;location.reload();});}
+if(typeof render==='function')render();
+})();
+</script>
