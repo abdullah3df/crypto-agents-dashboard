@@ -555,3 +555,152 @@ document.addEventListener('click',function(e){var b=e.target.closest?e.target.cl
 if(typeof render==='function')render();
 })();
 </script>
+
+<!-- approved luxury currency card: navy, thin gold border, gold coin, no Visa, no chip -->
+<style>
+.wrap{padding:16px 16px calc(128px + env(safe-area-inset-bottom))}
+.signals{gap:16px}
+@media(min-width:760px){.wrap{padding:24px 24px calc(128px + env(safe-area-inset-bottom))}.signals{grid-template-columns:1fr}}
+@media(min-width:900px){.signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.seg button{min-height:48px;padding:8px 4px;border-radius:12px;font-size:16px;line-height:1.35}
+.seg button small{font-size:14px}
+.toolbar{gap:8px}.toolbar input,.toolbar select{min-height:48px;border-radius:12px;font-size:16px;padding:8px 12px}
+.bottomnav{width:min(560px,calc(100% - 32px));bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;gap:4px}
+.bottomnav button{min-height:48px;border-radius:12px;font-size:16px;padding:8px 4px}
+.drawer{width:min(420px,100vw);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd97a;outline-offset:2px}
+.luxwrap{padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.lux{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px;aspect-ratio:1.586/1;min-height:272px;padding:16px;border-radius:20px;border:1px solid #c9a24d;color:#f7faff;background:linear-gradient(135deg,#0d2b52 0%,#081a33 55%,#061527 100%);box-shadow:0 16px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,225,161,.35);cursor:pointer}
+.lux::before{content:"";position:absolute;inset:8px;border:1px solid rgba(242,193,78,.45);border-radius:14px;pointer-events:none;z-index:0}
+.lux::after{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 62%);transform:rotate(-8deg);pointer-events:none;z-index:0}
+.lux>*{position:relative;z-index:1}
+.lux-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lux-name{min-width:0}
+.lux-name h3{margin:0;font-size:22px;line-height:1.3;font-weight:900;overflow-wrap:anywhere}
+.lux-name h3 .sym{direction:ltr;unicode-bidi:isolate;color:#ffd97a}
+.lux-sub{margin:2px 0 0;font-size:16px;line-height:1.4;color:#d8e6f5}
+.lux-copy{flex:0 0 auto;min-width:48px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid #c9a24d;background:rgba(242,193,78,.12);color:#ffe1a1;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.lux-copy.copied{background:#14b981;color:#04231a;border-color:#8ff4c8}
+.lux-mid{direction:ltr;display:flex;align-items:center;gap:12px}
+.lux-coin{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff3c4,#f2c14e 45%,#b8862b 78%,#8a6414);border:2px solid #ffe1a1;box-shadow:inset 0 0 0 4px rgba(138,100,20,.45),0 6px 14px rgba(0,0,0,.35);color:#3a2703;font-weight:950;font-size:28px;line-height:1;direction:ltr}
+.lux-coin.len3{font-size:17px;letter-spacing:.5px}.lux-coin.len4{font-size:14px;letter-spacing:.5px}
+.lux-status{direction:rtl;font-size:16px;font-weight:800;color:#d8e6f5;border:1px solid rgba(201,162,77,.7);border-radius:12px;padding:6px 10px;white-space:nowrap}
+.lux-decision{margin-inline-start:auto;text-align:right;direction:rtl}
+.lux-decision small{display:block;font-size:16px;color:#d8e6f5;line-height:1.3}
+.lux-decision strong{display:block;font-size:28px;line-height:1.25;font-weight:950;color:#fff}
+.lux-path{direction:ltr;height:36px}
+.lux-path svg{display:block;width:100%;height:36px}
+.lux-path .none{font-size:16px;color:#d8e6f5}
+.lux-prices{direction:ltr;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid rgba(201,162,77,.45);border-bottom:1px solid rgba(201,162,77,.45);padding:8px 0}
+.lux-price{text-align:center;min-width:0}
+.lux-price span{display:block;font-size:16px;color:#d8e6f5;line-height:1.3}
+.lux-price b{display:block;font-size:19px;line-height:1.35;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.lux-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lux-meter{font-size:16px;font-weight:800;white-space:nowrap}
+.lux-meter .bar{display:inline-block;vertical-align:middle;width:56px;height:8px;margin-inline-start:6px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.lux-meter .bar i{display:block;height:100%;background:#f2c14e}
+.lux-details-btn{margin-inline-start:auto;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid #c9a24d;background:rgba(242,193,78,.12);color:#ffe1a1;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.lux-details{margin-top:8px;padding:16px;border-radius:16px;border:1px solid #1e4a73;background:linear-gradient(165deg,#0b2340,#081b33);color:#f4f8ff}
+.lux-details .official{margin:0 0 12px}
+.lux-details dl{margin:0;display:grid;gap:0}
+.lux-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid rgba(30,74,115,.8)}
+.lux-row dt{font-weight:900;color:#ffd97a;font-size:16px}
+.lux-row dd{margin:0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.lux-row dd a{color:#8fd8ff}
+.lux-warn{margin:12px 0 0;padding:12px;border-radius:12px;border:1px solid #c9a24d;background:rgba(242,193,78,.12);font-size:16px;line-height:1.6}
+@media(max-width:359px){.lux{min-height:288px;padding:12px}.lux-copy{width:48px;height:44px;padding:8px 0}.lux-copy .txt{display:none}.lux-coin{width:52px;height:52px}.lux-decision strong{font-size:24px}.lux-price b{font-size:17px}.lux-row{grid-template-columns:104px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lux::after{display:none}}
+</style>
+<script>
+(function(){
+'use strict';
+var OFFICIAL={TAO:'Bittensor',FET:'Artificial Superintelligence Alliance',NEAR:'NEAR Protocol',AKT:'Akash Network',BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LINK:'Chainlink',AVAX:'Avalanche',DOT:'Polkadot',LTC:'Litecoin',BCH:'Bitcoin Cash',UNI:'Uniswap',ATOM:'Cosmos',XLM:'Stellar',FIL:'Filecoin',ARB:'Arbitrum',OP:'Optimism',INJ:'Injective',SUI:'Sui',APT:'Aptos',RENDER:'Render',GRT:'The Graph',AAVE:'Aave',MATIC:'Polygon',POL:'Polygon'};
+var GLYPH={TAO:'τ',BTC:'₿',ETH:'Ξ',ADA:'₳',DOGE:'Ð',LTC:'Ł'};
+var DECISION={enter_paper:'دخول اختباري',enter:'دخول اختباري',buy:'شراء اختباري',hold:'احتفاظ',wait:'انتظار',watch:'مراقبة',no_entry:'لا دخول',exit:'خروج بعد موافقة عبدالله',sell:'بيع بعد موافقة عبدالله'};
+function E(v){v=v==null?'':String(v);if(typeof esc==='function')return esc(v);return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pick(s,keys){for(var i=0;i<keys.length;i++){var v=s[keys[i]];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';}
+function txt(v){if(v==null||v==='')return 'غير محدد بعد';if(Array.isArray(v))return v.map(function(x){return typeof x==='object'?(x.name||x.title||x.url||JSON.stringify(x)):x;}).join('، ')||'غير محدد بعد';if(typeof v==='object')return v.name||v.title||v.url||JSON.stringify(v);return String(v);}
+function num(v){if(typeof v==='number'&&isFinite(v))return v;if(v==null)return NaN;var m=String(v).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN;}
+function money(n){if(!isFinite(n))return 'غير محدد بعد';var d=n>=1?2:(n>=0.01?4:6);return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(v){var n=num(v);return isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):null;}
+function row(label,value){return '<div class="lux-row"><dt>'+E(label)+'</dt><dd>'+value+'</dd></div>';}
+function sourcesHtml(s){var src=s.sources||s.source||s.references;if(!src||(Array.isArray(src)&&!src.length))return 'غير محدد بعد';if(!Array.isArray(src))src=[src];return src.map(function(x){if(typeof x==='object'&&x){var u=String(x.url||x.href||'');var n=String(x.name||x.title||u||'مصدر');return /^https?:\/\//.test(u)?'<a href="'+E(u)+'" target="_blank" rel="noopener noreferrer">'+E(n)+'</a>':E(n);}var t=String(x);return /^https?:\/\//.test(t)?'<a href="'+E(t)+'" target="_blank" rel="noopener noreferrer">'+E(t)+'</a>':E(t);}).join('<br>');}
+function pathHtml(vals){var v=vals.filter(function(x){return isFinite(x)&&x>0;});if(v.length<3)return '<span class="none">مسار السعر: غير محدد بعد</span>';var logs=v.map(Math.log),mn=Math.min.apply(null,logs),mx=Math.max.apply(null,logs);if(mx===mn)return '<span class="none">مسار السعر: غير محدد بعد</span>';var pts=v.map(function(x,i){var px=(8+i*(304/(v.length-1))).toFixed(1);var py=(32-((Math.log(x)-mn)/(mx-mn))*26).toFixed(1);return px+','+py;});var dots=pts.map(function(p){var a=p.split(',');return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3.5" fill="#ffd97a"/>';}).join('');return '<svg viewBox="0 0 320 36" preserveAspectRatio="none" role="img" aria-label="مسار السعر من الوقف والدخول إلى الهدف"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'</svg>';}
+signalCard=function(s){
+s=s||{};
+var sym=String(pick(s,['coin','symbol','ticker'])||'').trim().toUpperCase();
+var officialName=String(pick(s,['official_name','name_en','full_name'])||OFFICIAL[sym]||sym||'غير محدد بعد');
+var official=sym&&officialName!==sym?officialName+' ('+sym+')':officialName;
+var glyph=GLYPH[sym]||sym.slice(0,4)||'؟';
+var action=String(pick(s,['action','_action','decision'])||'');
+var decision=DECISION[action]||(typeof ACTION!=='undefined'&&typeof ACTION[action]==='string'?ACTION[action]:'')||txt(action);
+var rawStatus=String(pick(s,['status','state'])||'').toLowerCase();
+var status=rawStatus==='open'||action==='hold'||action==='enter_paper'||action==='enter'||action==='buy'?'مفتوحة':(rawStatus==='closed'||action==='no_entry'?'مغلقة':(action==='wait'?'بانتظار الشرط':'مراقبة'));
+var entryRaw=pick(s,['_entry','entry_zone','entry','entry_price']);
+var exitRaw=pick(s,['_exit','exit_plan','exit','exit_price']);
+var stopRaw=pick(s,['_stop','stop_loss','stop','sl']);
+var tp1Raw=pick(s,['take_profit_1','tp1','target_1','target1','target']);
+var tp2Raw=pick(s,['take_profit_2','tp2','target_2','target2']);
+var nowRaw=pick(s,['price_now','current_price','price','last_price']);
+var entryN=num(entryRaw),stopN=num(stopRaw),targetN=isFinite(num(tp1Raw))?num(tp1Raw):num(exitRaw),nowN=num(nowRaw);
+var conf=pct(pick(s,['_conf','confidence_score','confidence']));
+var risk=pct(pick(s,['_risk','risk_score','risk']));
+var modeKey=String(pick(s,['mode','_mode'])||'');
+var modeLabel=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
+var typeLabel=String(pick(s,['type','signal_type','trade_type','category'])||'');
+var kind=[modeLabel,typeLabel].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).join(' — ');
+var volParts=[];
+[['volume_24h','حجم 24 ساعة'],['volume','الفوليوم'],['volume_change_24h','تغير الفوليوم 24 ساعة'],['volume_ratio','نسبة الفوليوم'],['liquidity','السيولة'],['market_cap','القيمة السوقية']].forEach(function(p){if(s[p[0]]!==undefined&&s[p[0]]!==null&&String(s[p[0]]).trim()!=='')volParts.push(p[1]+': '+txt(s[p[0]]));});
+var timeRaw=pick(s,['created_at','time','date','updated_at']);
+var timeTxt='غير محدد بعد';
+if(timeRaw){try{timeTxt=(typeof fmtDate==='function'?fmtDate(timeRaw):String(timeRaw))||String(timeRaw);}catch(e){timeTxt=String(timeRaw);}}
+var desc=pick(s,['summary','description','thesis','reason','note','title']);
+var warn=pick(s,['warning','risk_warning','alert']);
+var approval=pick(s,['owner_approval','approval']);
+var id=E(pick(s,['id','signal_id'])||sym||'signal');
+var meter=function(label,val){return '<span class="lux-meter">'+label+' '+(val===null?'غير محدد بعد':'<bdi dir="ltr">'+val+'%</bdi>')+(val===null?'':'<span class="bar" aria-hidden="true"><i style="width:'+val+'%"></i></span>')+'</span>';};
+var details=''
++row('الشرط الحالي',E(txt(pick(s,['_cond','condition','entry_condition','trigger','conditions']))))
++row('الدخول',E(txt(entryRaw)))+row('هدف 1',E(txt(tp1Raw)))+row('هدف 2',E(txt(tp2Raw)))
++row('الخروج',E(txt(exitRaw)))+row('الوقف',E(txt(stopRaw)))
++row('نوع الصفقة',E(txt(kind)))
++row('الحلال',E(txt(pick(s,['_halal','halal_status','halal','shariah_status']))))
++row('الفوليوم',E(volParts.length?volParts.join('، '):'غير محدد بعد'))
++row('الوكيل',E(txt(pick(s,['agent_name','agent','agent_id']))))
++row('الوقت',E(timeTxt))
++row('السعر الحالي',E(isFinite(nowN)?money(nowN):txt(nowRaw)))
++row('السوق',E(txt(pick(s,['market','exchange','venue']))))
++row('الثقة والمخاطرة',E((conf===null?'الثقة غير محددة بعد':'الثقة '+conf+'%')+' — '+(risk===null?'المخاطرة غير محددة بعد':'المخاطرة '+risk+'%')))
++row('حالة المخاطرة',E(txt(pick(s,['risk_status']))))
++row('حكم Muse',E(txt(pick(s,['muse_verdict','verdict']))))
++row('ملاحظة النقاط',E(txt(pick(s,['score_note']))))
++row('التقدم',E(txt(pick(s,['progress','progress_note']))))
++row('الوصف',E(txt(desc)))
++row('المصادر',sourcesHtml(s));
+return '<article class="card signal luxwrap">'
++'<section class="lux" aria-label="بطاقة '+E(official)+'">'
++'<div class="lux-head"><div class="lux-name"><h3><span dir="ltr">'+E(officialName)+'</span>'+(sym?' <span class="sym">('+E(sym)+')</span>':'')+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>'
++'<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي '+E(official)+'"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>'
++'<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status">'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>'
++'<div class="lux-path">'+pathHtml([stopN,entryN,nowN,targetN])+'</div>'
++'<div class="lux-prices"><div class="lux-price"><span>الوقف</span><b>'+E(money(stopN))+'</b></div><div class="lux-price"><span>الدخول</span><b>'+E(money(entryN))+'</b></div><div class="lux-price"><span>الهدف</span><b>'+E(money(targetN))+'</b></div></div>'
++'<div class="lux-foot">'+meter('الثقة',conf)+meter('المخاطرة',risk)+'<button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">اضغط للتفاصيل ▾</button></div>'
++'</section>'
++'<section class="lux-details" id="det-'+id+'" hidden aria-label="تفاصيل '+E(official)+'">'
++'<div class="official"><input type="text" readonly dir="ltr" value="'+E(official)+'" aria-label="الاسم الرسمي القابل للنسخ"><button type="button" data-lux-copy="'+E(official)+'">نسخ الاسم</button></div>'
++'<dl>'+details+'</dl>'
++'<p class="lux-warn">اختباري فقط — بلا مال حقيقي، ولا بيع قبل موافقة عبدالله.'+(warn?' '+E(txt(warn)):'')+(approval?' '+E(txt(approval)):'')+'</p>'
++'</section></article>';
+};
+document.addEventListener('click',function(ev){
+var copyBtn=ev.target.closest?ev.target.closest('[data-lux-copy]'):null;
+if(copyBtn){var value=copyBtn.getAttribute('data-lux-copy')||'';var done=function(){var old=copyBtn.innerHTML;copyBtn.classList.add('copied');copyBtn.textContent='تم النسخ ✓';if(typeof toast==='function')toast('تم النسخ');setTimeout(function(){copyBtn.classList.remove('copied');copyBtn.innerHTML=old;},1600);};var fallback=function(){var ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(done).catch(fallback);}else{fallback();}return;}
+var toggle=ev.target.closest?ev.target.closest('[data-lux-toggle]'):null;
+if(!toggle&&ev.target.closest){var face=ev.target.closest('.lux');if(face&&!ev.target.closest('button,input,a,select,textarea')){var wrap=face.parentElement;toggle=wrap?wrap.querySelector('[data-lux-toggle]'):null;}}
+if(toggle){var panel=document.getElementById(toggle.getAttribute('aria-controls'));if(panel){var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',open?'true':'false');toggle.textContent=open?'إغلاق التفاصيل ▴':'اضغط للتفاصيل ▾';}}
+});
+if(typeof render==='function')render();
+})();
+</script>
+<style>.lux-details[hidden]{display:none}.lux-details .official{display:flex;gap:8px}.lux-details .official input{flex:1;min-width:0;min-height:48px;border-radius:12px;font-size:16px;padding:8px 12px}.lux-details .official button{flex:0 0 auto;min-height:48px;border-radius:12px;font-size:16px;padding:8px 12px}</style>
