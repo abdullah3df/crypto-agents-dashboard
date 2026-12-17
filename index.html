@@ -725,4 +725,75 @@ if(typeof render==='function')render();
 @media(max-width:359px){.lux{gap:4px;padding:8px 12px}.lux-name h3{font-size:18px}.lux-sub{font-size:14px}.lux.long-name .lux-name h3{font-size:16px}.lux-copy{width:48px;height:44px;padding:6px 0}.lux-coin{width:44px;height:44px}.lux-status{font-size:14px;padding:3px 6px}.lux-decision strong{font-size:22px}.lux-decision small{font-size:13px}.lux-path{height:18px}.lux-path svg{height:18px}.lux-prices{gap:4px;padding:3px 0}.lux-price{gap:2px}.lux-foot{gap:6px}.lux-meter{font-size:14px}.lux-details-btn{font-size:15px;padding:6px 8px}}
 </style>
 
-<script>window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('banner');try{var h=signalCard((typeof state!=='undefined'&&state.signals&&state.signals[0])||{coin:'TAO'});var m='DIAG lux='+(h.indexOf('lux-coin')>=0)+' len='+h.length+' domLux='+document.querySelectorAll('.lux-coin').length+' fn='+String(signalCard).slice(0,60);if(b){b.textContent=m;b.className='banner show';}document.title=m;}catch(e){var m2='DIAG ERR '+(e&&e.message);if(b){b.textContent=m2;b.className='banner show';}document.title=m2;}},800);});</script>
+<script>window.addEventListener('load',function(){setTimeout(function(){return;var b=document.getElementById('banner');try{var h=signalCard((typeof state!=='undefined'&&state.signals&&state.signals[0])||{coin:'TAO'});var m='DIAG lux='+(h.indexOf('lux-coin')>=0)+' len='+h.length+' domLux='+document.querySelectorAll('.lux-coin').length+' fn='+String(signalCard).slice(0,60);if(b){b.textContent=m;b.className='banner show';}document.title=m;}catch(e){var m2='DIAG ERR '+(e&&e.message);if(b){b.textContent=m2;b.className='banner show';}document.title=m2;}},800);});</script>
+
+<script>
+(function(){
+var NAMES={TAO:'Bittensor',FET:'Artificial Superintelligence Alliance',NEAR:'NEAR Protocol',AKT:'Akash Network',BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',XRP:'XRP',ADA:'Cardano',DOGE:'Dogecoin',LINK:'Chainlink',AVAX:'Avalanche',DOT:'Polkadot',LTC:'Litecoin'};
+var GLYPH={TAO:'τ',BTC:'₿',ETH:'Ξ',ADA:'₳',DOGE:'Ð',LTC:'Ł'};
+var DEC={enter_paper:'دخول اختباري',hold_paper:'احتفاظ',hold:'احتفاظ',wait:'انتظار',watch:'مراقبة',no_entry:'لا دخول',exit_paper_after_approval:'خروج بعد موافقة عبدالله'};
+function E(v){return esc(v==null?'':String(v));}
+function pick(s,ks){for(var i=0;i<ks.length;i++){var v=s[ks[i]];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';}
+function txt(v){if(v==null||v==='')return 'غير محدد بعد';if(Array.isArray(v))return v.map(function(x){return typeof x==='object'?(x.name||x.title||x.url||''):x;}).join('، ')||'غير محدد بعد';if(typeof v==='object')return v.name||v.title||v.url||'غير محدد بعد';return String(v);}
+function num(v){if(typeof v==='number')return v;var m=String(v==null?'':v).replace(/,/g,'').match(/-?[0-9]+(\.[0-9]+)?/);return m?parseFloat(m[0]):NaN;}
+function money(n){if(!isFinite(n))return 'غير محدد بعد';var d=n>=1?2:(n>=0.01?4:6);return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(v){var n=num(v);return isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):null;}
+function path(vals){var v=vals.filter(function(x){return isFinite(x)&&x>0;});if(v.length<3)return '<span class="none">مسار السعر: غير محدد بعد</span>';var lg=v.map(Math.log);var mn=Math.min.apply(null,lg);var mx=Math.max.apply(null,lg);if(mx===mn)return '<span class="none">مسار السعر: غير محدد بعد</span>';var pts=v.map(function(x,i){return (8+i*(304/(v.length-1))).toFixed(1)+','+(32-((Math.log(x)-mn)/(mx-mn))*26).toFixed(1);});var dots=pts.map(function(p){var a=p.split(',');return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3.5" fill="#ffd97a"/>';}).join('');return '<svg viewBox="0 0 320 36" preserveAspectRatio="none" role="img" aria-label="مسار السعر"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#f2c14e" stroke-width="2.5"/>'+dots+'</svg>';}
+function luxCard(s){
+s=s||{};
+var sym=String(pick(s,['coin','symbol','ticker'])||'').toUpperCase();
+var name=String(pick(s,['official_name','name_en','full_name'])||NAMES[sym]||sym||'غير محدد بعد');
+var official=sym&&name!==sym?name+' ('+sym+')':name;
+var glyph=GLYPH[sym]||sym.slice(0,4)||'؟';
+var action=String(pick(s,['_action','action'])||'');
+var decision=DEC[action]||txt(action);
+var status=(action==='hold_paper'||action==='enter_paper')?'مفتوحة':(action==='wait'?'بانتظار الشرط':(action==='no_entry'?'مغلقة':'مراقبة'));
+var entry=pick(s,['_entry','entry_zone','entry']);
+var exit=pick(s,['_exit','exit_plan','exit']);
+var stop=pick(s,['_stop','stop_loss','stop']);
+var tp1=pick(s,['take_profit_1','tp1','target']);
+var tp2=pick(s,['take_profit_2','tp2']);
+var now=pick(s,['price_now','current_price','price']);
+var target=isFinite(num(tp1))?num(tp1):num(exit);
+var conf=pct(pick(s,['_conf','confidence_score']));
+var risk=pct(pick(s,['_risk','risk_score']));
+var modeKey=String(pick(s,['_mode','mode'])||'');
+var mode=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
+var vol=[];
+if(s.volume_level)vol.push('مستوى الفوليوم: '+txt(s.volume_level));
+if(s.volume_change_percent!==undefined&&s.volume_change_percent!==null)vol.push('تغير الفوليوم: '+txt(s.volume_change_percent)+'%');
+if(s.volume)vol.push('الفوليوم: '+txt(s.volume));
+var timeRaw=pick(s,['created_at','time','date']);
+var timeTxt=timeRaw?String(typeof fmtDate==='function'?fmtDate(timeRaw):timeRaw):'غير محدد بعد';
+var rows=[['الشرط الحالي',pick(s,['_cond','condition','trigger'])],['الدخول',entry],['هدف 1',tp1],['هدف 2',tp2],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['الثقة والمخاطرة',(conf===null?'الثقة غير محددة بعد':'الثقة '+conf+'%')+' — '+(risk===null?'المخاطرة غير محددة بعد':'المخاطرة '+risk+'%')],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])],['المصادر',s.sources]];
+var details=rows.map(function(r){return '<div class="lux-row"><dt>'+E(r[0])+'</dt><dd>'+E(txt(r[1]))+'</dd></div>';}).join('');
+var id=E(pick(s,['id'])||sym||'signal');
+var h='';
+h+='<article class="card signal luxwrap">';
+h+='<section class="lux'+(name.length>20?' long-name':'')+'" aria-label="بطاقة '+E(official)+'">';
+h+='<div class="lux-head"><div class="lux-name"><h3><span dir="ltr">'+E(name)+'</span>'+(sym?' <span class="sym">('+E(sym)+')</span>':'')+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>';
+h+='<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>';
+h+='<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status">'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>';
+h+='<div class="lux-path">'+path([num(stop),num(entry),num(now),target])+'</div>';
+h+='<div class="lux-prices"><div class="lux-price"><span>الوقف</span><b>'+E(money(num(stop)))+'</b></div><div class="lux-price"><span>الدخول</span><b>'+E(money(num(entry)))+'</b></div><div class="lux-price"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
+h+='<div class="lux-foot"><span class="lux-meter">الثقة '+(conf===null?'غير محدد بعد':'<bdi dir="ltr">'+conf+'%</bdi>')+'</span><span class="lux-meter">المخاطرة '+(risk===null?'غير محدد بعد':'<bdi dir="ltr">'+risk+'%</bdi>')+'</span><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">اضغط للتفاصيل ▾</button></div>';
+h+='</section>';
+h+='<section class="lux-details" id="det-'+id+'" hidden>';
+h+='<div class="official"><input type="text" readonly dir="ltr" value="'+E(official)+'" aria-label="الاسم الرسمي القابل للنسخ"><button type="button" data-lux-copy="'+E(official)+'">نسخ الاسم</button></div>';
+h+='<dl>'+details+'</dl>';
+h+='<p class="lux-warn">اختباري فقط — بلا مال حقيقي، ولا بيع قبل موافقة عبدالله.'+(s.owner_approval?' '+E(txt(s.owner_approval)):'')+'</p>';
+h+='</section></article>';
+return h;
+}
+signalCard=function(s){try{return luxCard(s);}catch(e){return luxCard({coin:(s&&s.coin)||'',title:'غير محدد بعد'});}};
+document.addEventListener('click',function(ev){
+var cb=ev.target.closest?ev.target.closest('[data-lux-copy]'):null;
+if(cb){var val=cb.getAttribute('data-lux-copy')||'';var old=cb.innerHTML;var done=function(){cb.textContent='تم النسخ ✓';if(typeof toast==='function')toast('تم النسخ');setTimeout(function(){cb.innerHTML=old;},1600);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(done).catch(done);}else{done();}return;}
+var tg=ev.target.closest?ev.target.closest('[data-lux-toggle]'):null;
+if(!tg&&ev.target.closest){var face=ev.target.closest('.lux');if(face&&!ev.target.closest('button,input,a')){tg=face.parentElement.querySelector('[data-lux-toggle]');}}
+if(tg){var panel=document.getElementById(tg.getAttribute('aria-controls'));if(panel){var open=panel.hidden;panel.hidden=!open;tg.setAttribute('aria-expanded',open?'true':'false');tg.textContent=open?'إغلاق التفاصيل ▴':'اضغط للتفاصيل ▾';}}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=6').then(function(r){return r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;try{if(sessionStorage.getItem('swv6'))return;sessionStorage.setItem('swv6','1');}catch(e){}reloaded=true;location.reload();});}
+if(typeof render==='function')render();
+})();
+</script>
