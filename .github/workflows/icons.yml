@@ -2,7 +2,7 @@ name: Generate app icons
 on:
   push:
     paths:
-      - icon.svg
+      - icon-512.png
       - .github/workflows/icons.yml
   workflow_dispatch:
 permissions:
@@ -12,21 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Render PNG icons from icon.svg
+      - name: Generate icon.svg from icon-512.png
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq librsvg2-bin
-          rsvg-convert -w 192 -h 192 icon.svg -o icon-192.png
-          rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png
-          rsvg-convert -w 180 -h 180 icon.svg -o apple-touch-icon.png
-      - name: Commit generated icons
+          B64=$(base64 -w 0 icon-512.png)
+          printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><image href="data:image/png;base64,%s" width="512" height="512"/></svg>\n' "$B64" > icon.svg
+      - name: Commit generated icon
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add icon-192.png icon-512.png apple-touch-icon.png
+          git add icon.svg
           if git diff --cached --quiet; then
-            echo "Icons unchanged"
+            echo "Icon unchanged"
           else
-            git commit -m "icon: generated PNG app icons [skip ci]"
+            git commit -m "icon: generated icon.svg from new PNG [skip ci]"
             git push
           fi
