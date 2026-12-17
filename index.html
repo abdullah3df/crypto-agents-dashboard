@@ -442,4 +442,6 @@ render();updateRadar();setInterval(updateRadar,5000);
 })();
 </script>
 </body>
+<style>.unread[hidden]{display:none!important}@media(min-width:760px){.agent .char{width:124px;height:124px}}</style>
+<script>(function(){function dedupe(){var seen={},coins=[];document.querySelectorAll('#blips .blip').forEach(function(b){var c=b.textContent.trim();if(seen[c])b.remove();else{seen[c]=1;coins.push(c)}});var t=document.getElementById('radarText');if(t&&coins.length)t.textContent='يرصد الآن إشارات data.json الحالية: '+coins.join('، ')+' — النقاط على الرادار تمثل هذه العملات فقط.'}dedupe();setInterval(dedupe,5100)})();</script>
 </html>
