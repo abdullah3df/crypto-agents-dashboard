@@ -659,7 +659,7 @@ var desc=pick(s,['summary','description','thesis','reason','note','title']);
 var warn=pick(s,['warning','risk_warning','alert']);
 var approval=pick(s,['owner_approval','approval']);
 var id=E(pick(s,['id','signal_id'])||sym||'signal');
-var meter=function(label,val){return '<span class="lux-meter">'+label+' '+(val===null?'غير محدد بعد':'<bdi dir="ltr">'+val+'%</bdi>')+(val===null?'':'<span class="bar" aria-hidden="true"><i style="width:'+val+'%"></i></span>')+'</span>';};
+var meter=function(label,val){return '<span cl
 var details=''
 +row('الشرط الحالي',E(txt(pick(s,['_cond','condition','entry_condition','trigger','conditions']))))
 +row('الدخول',E(txt(entryRaw)))+row('هدف 1',E(txt(tp1Raw)))+row('هدف 2',E(txt(tp2Raw)))
@@ -679,7 +679,7 @@ var details=''
 +row('العنوان',E(txt(pick(s,['title']))))+row('الوصف',E(txt(desc)))
 +row('المصادر',sourcesHtml(s));
 return '<article class="card signal luxwrap">'
-+'<section class="lux" aria-label="بطاقة '+E(official)+'">'
++'<section class="lux'+(officialName.length>20?' long-name':'')+'" aria-label="بطاقة '+E(official)+'">'
 +'<div class="lux-head"><div class="lux-name"><h3><span dir="ltr">'+E(officialName)+'</span>'+(sym?' <span class="sym">('+E(sym)+')</span>':'')+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>'
 +'<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي '+E(official)+'"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>'
 +'<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status">'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>'
@@ -704,3 +704,23 @@ if(typeof render==='function')render();
 })();
 </script>
 <style>.lux-details[hidden]{display:none}.lux-details .official{display:flex;gap:8px}.lux-details .official input{flex:1;min-width:0;min-height:48px;border-radius:12px;font-size:16px;padding:8px 12px}.lux-details .official button{flex:0 0 auto;min-height:48px;border-radius:12px;font-size:16px;padding:8px 12px}</style>
+
+<!-- compact approved bank-card face: 358x226 at 390px, about 288x212 at 320px, text-only confidence/risk -->
+<style>
+.lux{gap:5px;padding:10px 14px;min-height:0}
+.lux-head{gap:8px}.lux-name h3{font-size:20px;line-height:1.25}.lux-sub{margin:0;font-size:15px;line-height:1.3}
+.lux.long-name .lux-name h3{font-size:17px;line-height:1.2}.lux.long-name .lux-sub{display:none}
+.lux-copy{min-height:44px;padding:6px 10px}
+.lux-mid{gap:8px}.lux-coin{width:44px;height:44px;font-size:24px}.lux-coin.len3{font-size:15px}.lux-coin.len4{font-size:13px}
+.lux-status{font-size:15px;padding:3px 8px}
+.lux-decision small{font-size:14px;line-height:1.25}.lux-decision strong{font-size:24px;line-height:1.2}
+.lux-path{height:20px}.lux-path svg{height:20px}.lux-path .none{font-size:15px}
+.lux-prices{gap:8px;padding:4px 0}
+.lux-price{display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap}
+.lux-price span{display:inline;font-size:clamp(13px,4vw,15px);line-height:1.3}
+.lux-price b{display:inline;font-size:clamp(14px,4.6vw,17px);line-height:1.3}
+.lux-foot{flex-wrap:nowrap;gap:8px}.lux-meter{font-size:16px}.lux-meter .bar{display:none}
+.lux-details-btn{min-height:44px;padding:6px 10px;white-space:nowrap}
+@media(min-width:760px){.signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:359px){.lux{gap:4px;padding:8px 12px}.lux-name h3{font-size:18px}.lux-sub{font-size:14px}.lux.long-name .lux-name h3{font-size:16px}.lux-copy{width:48px;height:44px;padding:6px 0}.lux-coin{width:44px;height:44px}.lux-status{font-size:14px;padding:3px 6px}.lux-decision strong{font-size:22px}.lux-decision small{font-size:13px}.lux-path{height:18px}.lux-path svg{height:18px}.lux-prices{gap:4px;padding:3px 0}.lux-price{gap:2px}.lux-foot{gap:6px}.lux-meter{font-size:14px}.lux-details-btn{font-size:15px;padding:6px 8px}}
+</style>
