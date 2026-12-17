@@ -13,14 +13,14 @@
   "enableNotifications": true,
   "startUrl": "/crypto-agents-dashboard/",
   "iconUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/icon-512.png",
-  "maskableIconUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/icon-512.png",
+  "maskableIconUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "android"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.1.0",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/manifest.webmanifest",
