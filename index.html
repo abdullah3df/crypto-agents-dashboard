@@ -343,8 +343,8 @@ render();loadData();setInterval(loadData,60000);
 @keyframes eyeBlink{0%,90%,100%{opacity:.55}93%,96%{opacity:.06}}
 @keyframes mouthGlow{0%,100%{opacity:.25}50%{opacity:.75}}
 @keyframes ringPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 14px rgba(56,214,232,.06)}50%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 28px rgba(56,214,232,.18)}}
-.radar-card{display:flex;gap:16px;align-items:center;padding:14px 16px;margin-bottom:12px;border-color:rgba(46,230,168,.55)}
-.radar{position:relative;width:132px;height:132px;flex:0 0 132px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(46,230,168,.16),rgba(7,19,31,.95) 72%);border:1px solid rgba(46,230,168,.6);box-shadow:inset 0 0 30px rgba(46,230,168,.18),0 14px 24px rgba(0,0,0,.45)}
+.radar-card{display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:12px;align-items:center;height:296px;padding:16px;margin-bottom:12px;border-color:rgba(46,230,168,.45);box-sizing:border-box;overflow:hidden}
+.radar{position:relative;width:136px;height:136px;grid-row:2;justify-self:center;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(46,230,168,.16),rgba(7,19,31,.95) 72%);border:1px solid rgba(46,230,168,.6);box-shadow:inset 0 0 30px rgba(46,230,168,.18),0 14px 24px rgba(0,0,0,.45)}
 .radar::before,.radar::after{content:"";position:absolute;background:rgba(46,230,168,.25)}
 .radar::before{left:50%;top:0;bottom:0;width:1px}.radar::after{top:50%;left:0;right:0;height:1px}
 .radar .ring{position:absolute;border:1px solid rgba(46,230,168,.4);border-radius:50%}
@@ -355,8 +355,8 @@ render();loadData();setInterval(loadData,60000);
 .blip i{display:block;width:9px;height:9px;margin:0 auto;border-radius:50%;background:var(--bc,#ffc94d);box-shadow:0 0 10px var(--bc,#ffc94d)}
 .blip b{display:block;font-size:10px;line-height:1.2;color:#eafff6;text-shadow:0 1px 3px #000}
 @keyframes blipPulse{0%,100%{opacity:.55}50%{opacity:1}}
-.radar-card h3{margin:0 0 4px;font-size:19px}.radar-card p{margin:4px 0;color:var(--muted);font-weight:700}
-.radar-note{font-size:12.5px}
+.radar-card h3{grid-column:1/-1;grid-row:1;margin:0;font-size:20px;line-height:1.4;white-space:nowrap}.radar-body{grid-column:2;grid-row:2;min-width:0}.radar-card p{margin:0 0 8px;color:var(--muted);font-weight:700;font-size:16px;line-height:1.7}.radar-card .btn{grid-column:1/-1;grid-row:3;width:100%;height:50px;white-space:nowrap;font-size:17px}
+#notifyStatus{display:inline-block}
 #oppBanner{display:none;padding:13px 15px;margin-bottom:12px;border-radius:16px;font-weight:900;background:linear-gradient(180deg,#0d4a34,#07301f);border:2px solid var(--mint);box-shadow:0 0 0 3px rgba(46,230,168,.25),var(--shadow)}
 #oppBanner.show{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #oppBanner .msg{flex:1;min-width:200px}
@@ -366,8 +366,8 @@ render();loadData();setInterval(loadData,60000);
 .volume .bars i{width:7px;border-radius:3px;background:#24506b;display:block}
 .volume .bars i.on{background:var(--cyan);box-shadow:0 0 8px rgba(56,214,232,.7)}
 .volume small{display:block;color:var(--muted);font-weight:700}
-@media(max-width:640px){.agent .char{width:100px;height:100px}.radar{width:104px;height:104px;flex-basis:104px}.radar-card{gap:12px;padding:12px}.radar-card h3{font-size:16px}}
-@media(max-width:380px){.agent .char{width:92px;height:92px}}
+@media(max-width:640px){.agent .char{width:100px;height:100px}.radar-card{column-gap:12px}.radar-card h3{font-size:18px}}
+@media(max-width:380px){.agent .char{width:92px;height:92px}}@media(max-width:359px){.radar-card{grid-template-columns:124px minmax(0,1fr);padding:14px}.radar{width:124px;height:124px}.radar-card h3{font-size:16px}.radar-card p{font-size:15px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.charwrap,.charwrap::after,.eye,.mouth,.radar .sweep,.blip,.unread{animation:none!important}}
 </style>
 <script>
@@ -397,10 +397,10 @@ signalCard=function(s){
 var hero=document.querySelector('.hero');
 var radar=document.createElement('section');
 radar.className='card radar-card';radar.setAttribute('aria-label','رادار البحث عن فرصة');
-radar.innerHTML='<div class="radar" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="sweep"></i><span id="blips"></span></div>'
- +'<div><h3>📡 رادار الفرص — البحث عن فرصة</h3><p id="radarText">جارٍ مسح إشارات الوكلاء…</p>'
- +'<button type="button" class="btn" data-act="notify">🔔 تفعيل إشعارات الفرص</button> <span class="chip" id="notifState"></span>'
- +'<p class="radar-note">إشعارات المتصفح تعمل أثناء فتح الصفحة فقط؛ لا توجد إشعارات دفع عند إغلاقها على GitHub Pages الثابتة. خيار «الحرجة فقط» في الإعدادات يبقى محفوظاً.</p></div>';
+radar.innerHTML='<h3>📡 رادار الفرص — البحث عن فرصة</h3><div class="radar" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><div class="sweep"></div><div id="blips"></div></div>'
+ +'<div class="radar-body"><p id="radarText">جارٍ مسح إشارات الوكلاء…</p><span class="chip" id="notifyStatus">الإشعارات غير مفعلة</span></div>'
+ +'<button type="button" class="btn" data-act="notify">🔔 تفعيل إشعارات الفرص</button>';
+ 
 hero.parentNode.insertBefore(radar,hero.nextSibling);
 var banner=document.createElement('div');banner.id='oppBanner';banner.setAttribute('role','alert');
 banner.innerHTML='<span class="msg" id="oppMsg"></span><button type="button" class="btn" data-act="tab" data-tab="signals">عرض الإشارات</button><button type="button" class="btn ghost" id="oppClose">✕</button>';
@@ -426,24 +426,24 @@ notifyNew=function(list){
  banner.classList.add('show');
 };
 function updateRadar(){
- var list=(state.signals||[]).slice(0,6);
+ var seen={},list=(state.signals||[]).filter(function(s){if(!s.coin||seen[s.coin])return false;seen[s.coin]=1;return true}).slice(0,6);
  var colors={enter_paper:'#37e08b',hold_paper:'#38d6e8',wait:'#ffc94d',no_entry:'#ff5d73',exit_paper_after_approval:'#2ee6a8'};
  document.getElementById('blips').innerHTML=list.map(function(s,i){
-  var seed=String(s.coin||i).split('').reduce(function(a,ch){return a+ch.charCodeAt(0)},0);
-  var ang=(seed*47)%360,rad=22+(seed%24);
+  
+  var ang=-90+i*(360/Math.max(list.length,1)),rad=(i%2?33:27);
   var x=50+rad*Math.cos(ang*Math.PI/180),y=50+rad*Math.sin(ang*Math.PI/180);
   return '<span class="blip" style="left:'+x+'%;top:'+y+'%;--bc:'+(colors[s._action]||'#ffc94d')+';animation-delay:-'+(i*.4)+'s"><i></i><b>'+esc(s.coin||'')+'</b></span>';
  }).join('');
- document.getElementById('radarText').textContent=list.length?('يرصد الآن إشارات data.json الحالية: '+list.map(function(s){return s.coin}).join('، ')+' — النقاط على الرادار تمثل هذه العملات فقط.'):'لا إشارات حالية في data.json — الرادار بانتظار تحديث الوكلاء، دون ادعاء اكتشافات غير مؤكدة.';
- var ns=document.getElementById('notifState');
- ns.textContent=('Notification' in window)?('الإشعارات: '+(Notification.permission==='granted'?'مفعلة ✅':Notification.permission==='denied'?'مرفوضة من المتصفح ⛔':'غير مفعلة بعد')):'المتصفح لا يدعم الإشعارات';
+ document.getElementById('radarText').textContent=list.length?('يرصد الوكلاء الآن '+list.length+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.'):'لا توجد إشارات حالياً.';
+ var ns=document.getElementById('notifState'),cs=document.getElementById('notifyStatus');
+ ns.textContent=('Notification' in window)?('الإشعارات: '+(Notification.permission==='granted'?'مفعلة ✅':Notification.permission==='denied'?'مرفوضة من المتصفح ⛔':'غير مفعلة بعد')):'المتصفح لا يدعم الإشعارات';if(cs)cs.textContent=ns.textContent;
 }
 render();updateRadar();setInterval(updateRadar,5000);
 })();
 </script>
 <script>(function(){var track=document.getElementById('tickerTrack'),box=document.getElementById('newsTicker');if(!track||!box)return;var COLORS={'مدقق الحلال والمخاطر':'#34d399','راصد الشموع':'#38d6e8','محقق العملة':'#b18cff','محقق الأخبار':'#2ee6a8','راصد الأسهم':'#e8b64c','صياد الفرص':'#ff9a3d'};function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function item(s,dup){var base=String(s.agent).split(' (')[0],c=COLORS[base]||'#ffc94d';return '<button type="button" class="ticker-item" style="--ac:'+c+'" data-ticker-agent="'+esc(base)+'"'+(dup?' tabindex="-1" aria-hidden="true"':'')+' title="عرض إشارات '+esc(base)+'"><span class="ticker-dot"></span><span class="ticker-agent">'+esc(base)+'</span>'+(s.coin?'<span class="ticker-coin">'+esc(s.coin)+'</span>':'')+'<span>'+esc(s.title||s.headline||'')+'</span></button>'}function render(data){var sigs=(data&&data.signals)||[],counts={},picked=[];sigs.slice().sort(function(a,b){return String(b.created_at||b.ts||'').localeCompare(String(a.created_at||a.ts||''))}).forEach(function(s){if(s&&s.agent&&(s.title||s.headline)){var k=String(s.agent).split(' (')[0];if((counts[k]||0)<2){counts[k]=(counts[k]||0)+1;picked.push(s)}}});if(!picked.length){track.innerHTML='<span class="ticker-empty">بانتظار أول إشارة من الوكلاء…</span>';track.style.animation='none';return}track.innerHTML=picked.map(function(s){return item(s,false)}).join('')+picked.map(function(s){return item(s,true)}).join('');track.style.animation='';track.style.setProperty('--ticker-duration',Math.max(40,picked.length*9)+'s')}function load(){fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){})}load();setInterval(load,60000);track.addEventListener('click',function(e){var b=e.target.closest('[data-ticker-agent]');if(!b)return;var name=b.getAttribute('data-ticker-agent'),btn=document.querySelector('[data-act="agent"][data-agent="'+CSS.escape(name)+'"]');if(btn&&!btn.classList.contains('sel'))btn.click();var target=document.getElementById('signalsTitle')||document.getElementById('signals')||btn;if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});['touchstart','pointerdown'].forEach(function(ev){box.addEventListener(ev,function(){box.classList.add('paused')},{passive:true})});['touchend','touchcancel','pointerup','pointercancel'].forEach(function(ev){box.addEventListener(ev,function(){box.classList.remove('paused')},{passive:true})})})();</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body>
 <style>.unread[hidden]{display:none!important}@media(min-width:760px){.agent .char{width:124px;height:124px}}</style>
-<script>(function(){function dedupe(){var seen={},coins=[];document.querySelectorAll('#blips .blip').forEach(function(b){var c=b.textContent.trim();if(seen[c])b.remove();else{seen[c]=1;coins.push(c)}});var t=document.getElementById('radarText');if(t&&coins.length)t.textContent='يرصد الآن إشارات data.json الحالية: '+coins.join('، ')+' — النقاط على الرادار تمثل هذه العملات فقط.'}dedupe();setInterval(dedupe,5100)})();</script>
+
 <style>
 /* Alive agents: blinking lids, moving pupils, talking mouth, typing hands */
 .charwrap .eye,.charwrap .mouth{display:none!important}
@@ -541,7 +541,7 @@ button,.btn,.seg button,.bottomnav button,.drawer input[type=search],.drawer sel
 .official input{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--cyan);background:#061527;color:#fff;font:inherit;font-weight:800;direction:ltr;text-align:left}
 .official button{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #ffe1a1;background:linear-gradient(180deg,#ffd97a,#e8b64c);color:#2e2003;font:inherit;font-weight:950;white-space:nowrap;cursor:pointer}
 .official button.copied{background:linear-gradient(180deg,#3df0b4,#14b981);color:#04231a;border-color:#b8ffe4}
-@media(max-width:640px){.agents{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agent .char{width:96px;height:96px}.signals{grid-template-columns:1fr}.official button{padding:10px}}
+@media(max-width:640px){.agent .char{width:100px;height:100px}.radar-card{column-gap:12px}.radar-card h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.live .hand,.live .hand i,.live .kb i,.live .talk{animation:none!important}}
 </style>
 <script>
@@ -906,7 +906,7 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=12').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv12'))return;sessionStorage.setItem('swv12','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv12'))return;sessionStorage.setItem('swv12','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
@@ -932,47 +932,3 @@ if(typeof render==='function')render();
 @media(max-width:430px){.seg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
-<style>
-.radar-card{height:288px;box-sizing:border-box;overflow:hidden;align-items:center;padding:20px;gap:16px}
-.radar{width:136px;height:136px;flex:0 0 136px}
-.radar-card>div:last-child{min-width:0;flex:1}
-.radar-note{display:none}
-.radar-card .btn{height:50px;min-height:50px}
-#radarText{line-height:1.6}
-@media(max-width:359px){.radar-card{padding:16px;gap:12px}.radar{width:124px;height:124px;flex-basis:124px}}
-</style>
-<script>
-(function(){
-function fixRadar(){
-var el=document.getElementById('radarText');
-if(!el)return;
-var coins={};
-try{(state.signals||[]).forEach(function(s){if(s.coin)coins[s.coin]=1;});}catch(e){}
-var n=Object.keys(coins).length;
-var t='يرصد الوكلاء الآن '+n+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.';
-if(el.textContent!==t)el.textContent=t;
-}
-fixRadar();
-setInterval(fixRadar,1000);
-})();
-</script>
-
-<style>.radar-card{height:288px!important}.radar{width:136px!important;height:136px!important;flex-basis:136px!important}.radar-note{display:none!important}@media(max-width:359px){.radar{width:124px!important;height:124px!important;flex-basis:124px!important}}</style>
-<script>
-(function(){
-function fix(){
-var el=document.getElementById('radarText');
-if(!el)return;
-var coins={};
-try{(state.signals||[]).forEach(function(s){if(s.coin)coins[s.coin]=1;});}catch(e){}
-var t='يرصد الوكلاء الآن '+Object.keys(coins).length+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.';
-if(el.textContent!==t)el.textContent=t;
-var note=document.querySelector('.radar-note');
-if(note)note.style.display='none';
-}
-fix();
-var el=document.getElementById('radarText');
-if(el&&window.MutationObserver){new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true});}
-setInterval(fix,500);
-})();
-</script>
