@@ -444,7 +444,7 @@ function enhance(){buildBar();paintBar();var host=document.getElementById('signa
   var term=card.querySelector(':scope > .term');if(!term){term=document.createElement('div');term.className='term';card.insertBefore(term,card.firstChild)}
   var html=termHTML(s);if(term.innerHTML!==html)term.innerHTML=html;
   var show=(mode==='all'||mode===m);card.style.display=show?'':'none';if(show)visible++});
- if(mode!=='all'){var sec=host.closest('section');if(sec){var els=sec.querySelectorAll('p,div,span');for(var i=0;i<els.length;i++){if(/^عرض \d+ من/.test(els[i].textContent.trim())&&!els[i].querySelector('article')){els[i].textContent='عرض '+visible+' من '+signals.length+' إشارة · مفلترة حسب نوع الإشارة';break}}}} if(empty)empty.style.display=(cards.length&&visible===0)?'block':'none'}
+ {var sec=host.closest('section');if(sec){var els=sec.querySelectorAll('p,div,span');for(var i=0;i<els.length;i++){if(/^عرض \d+ من/.test(els[i].textContent.trim())&&!els[i].querySelector('article')){els[i].textContent='عرض '+visible+' من '+signals.length+' إشارة'+(mode==='all'?'':' · مفلترة حسب نوع الإشارة');break}}}} if(empty)empty.style.display=(cards.length&&visible===0)?'block':'none'}
 function load(){fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){signals=Array.isArray(d.signals)?d.signals:[];enhance()}).catch(function(){enhance()})}
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b&&(b.id==='clearBtn'||b.id==='museBtn'))setTimeout(function(){mode='all';enhance()},0)});
 var host=document.getElementById('signals');
