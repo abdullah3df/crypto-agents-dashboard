@@ -774,8 +774,8 @@ h+='<section class="lux'+(name.length>20?' long-name':'')+'" aria-label="بطا�
 h+='<div class="lux-head"><div class="lux-name"><h3><span dir="ltr">'+E(name)+'</span>'+(sym?' <span class="sym">('+E(sym)+')</span>':'')+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>';
 h+='<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>';
 h+='<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status">'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>';
-h+='<div class="lux-path">'+path([num(stop),num(entry),num(now),target])+'</div>';
-h+='<div class="lux-prices"><div class="lux-price"><span>الوقف</span><b>'+E(money(num(stop)))+'</b></div><div class="lux-price"><span>الدخول</span><b>'+E(money(num(entry)))+'</b></div><div class="lux-price"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
+h+='<div class="lux-path">'+path([stopP,entryP,nowP,target])+'</div>';
+h+='<div class="lux-prices"><div class="lux-price"><span>الوقف</span><b>'+E(money(stopP))+'</b></div><div class="lux-price"><span>الدخول</span><b>'+E(money(entryP))+'</b></div><div class="lux-price"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
 h+='<div class="lux-foot"><span class="lux-meter">الثقة '+(conf===null?'غير محدد بعد':'<bdi dir="ltr">'+conf+'%</bdi>')+'</span><span class="lux-meter">المخاطرة '+(risk===null?'غير محدد بعد':'<bdi dir="ltr">'+risk+'%</bdi>')+'</span><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">اضغط للتفاصيل ▾</button></div>';
 h+='</section>';
 h+='<section class="lux-details" id="det-'+id+'" hidden>';
@@ -873,7 +873,7 @@ var stop=pick(s,['_stop','stop_loss','stop']);
 var tp1=pick(s,['take_profit_1','tp1','target']);
 var tp2=pick(s,['take_profit_2','tp2']);
 var now=pick(s,['price_now','current_price','price']);
-var target=isFinite(num(tp2))?num(tp2):(isFinite(num(exit))?num(exit):num(tp1));
+function priceOf(v){var t=String(v==null?'':v);var m=t.match(/\$\s*([0-9][0-9,]*(\.[0-9]+)?)/)||t.match(/([0-9]+(\.[0-9]+)?)\s*\$/);return m?parseFloat(m[1].replace(/,/g,'')):NaN;}var entryP=priceOf(entry);var stopP=priceOf(stop);var nowP=priceOf(now);var target=isFinite(priceOf(tp2))?priceOf(tp2):priceOf(tp1);
 var conf=pct(pick(s,['_conf','confidence_score']));
 var risk=pct(pick(s,['_risk','risk_score']));
 var modeKey=String(pick(s,['_mode','mode'])||'');
@@ -894,8 +894,8 @@ h+='<section class="lux'+(name.length>20?' long-name':'')+'" aria-label="بطا�
 h+='<div class="lux-head"><div class="lux-name"><h3 dir="ltr">'+E(official)+'</h3><p class="lux-sub">صفقة اختبارية '+E(status)+'</p></div>';
 h+='<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-label="نسخ الاسم الرسمي"><span aria-hidden="true">⧉</span> <span class="txt">نسخ الاسم</span></button></div>';
 h+='<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status'+statusCls+'"><span class="dot"></span>'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>';
-h+='<div class="lux-path">'+path([num(stop),num(entry),num(now),target])+'</div>';
-h+='<div class="lux-prices"><div class="lux-price stop"><span>الوقف</span><b>'+E(money(num(stop)))+'</b></div><div class="lux-price entry"><span>الدخول</span><b>'+E(money(num(entry)))+'</b></div><div class="lux-price target"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
+h+='<div class="lux-path">'+path([stopP,entryP,nowP,target])+'</div>';
+h+='<div class="lux-prices"><div class="lux-price stop"><span>الوقف</span><b>'+E(money(stopP))+'</b></div><div class="lux-price entry"><span>الدخول</span><b>'+E(money(entryP))+'</b></div><div class="lux-price target"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
 h+='<div class="lux-foot"><span class="lux-meter">الثقة '+(conf===null?'—':'<bdi dir="ltr">'+conf+'%</bdi>')+' • المخاطرة '+(risk===null?'—':'<bdi dir="ltr">'+risk+'%</bdi>')+'</span><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">⌄ اضغط للتفاصيل</button></div>';
 h+='</section>';
 h+='<section class="lux-details" id="det-'+id+'" hidden>';
@@ -906,7 +906,9 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv7'))return;sessionStorage.setItem('swv7','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=8').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv8'))return;sessionStorage.setItem('swv8','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
+
+<style>.lux{aspect-ratio:auto;height:auto;min-height:0;justify-content:flex-start;gap:8px;padding:16px}.lux-foot{flex-wrap:wrap}.lux-details-btn{min-height:44px}</style>
