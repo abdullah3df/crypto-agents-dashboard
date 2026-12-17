@@ -1,10 +1,10 @@
 // وكلاء العملات — service worker (offline basics)
-const CACHE = 'crypto-agents-v5';
+const CACHE = 'crypto-agents-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => Promise.all(SHELL.map((u)=>fetch(u,{cache:'no-cache'}).then((r)=>cache.put(u,r))))).then(() => self.skipWaiting())
   );
 });
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (event) => {
   // Live data and page navigations: network first, cache fallback when offline.
   if (event.request.mode === 'navigate' || url.pathname.endsWith('/data.json')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request,{cache:'no-cache'})
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   // Static assets: cache first, then network (and refresh the cache).
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(event.request).then((response) => {
+      const network = fetch(event.request,{cache:'no-cache'}).then((response) => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));
