@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وكلاء العملات | إشعارات الفرص</title>
+<meta name="description" content="لوحة وكلاء العملات: تداول وهمي، حلال، سبوت فقط.">
+<style>
+  :root{color-scheme:dark;--bg:#0b1020;--panel:#141b31;--panel2:#10172a;--text:#f2f5ff;--muted:#aab6d3;--accent:#2dd4bf;--gold:#f5c451;--danger:#fb7185;--border:#2a3658}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2b52 0,var(--bg) 55%);color:var(--text);line-height:1.75}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+  header{padding:28px 0 8px}
+  h1{margin:0 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.25}
+  h2{margin:0 0 8px;font-size:24px}
+  h3{margin:0 0 6px;font-size:20px}
+  .subtitle{color:var(--muted);margin:0 0 18px;font-size:17px}
+  .rules{background:var(--panel);border:1px solid var(--border);border-inline-start:5px solid var(--gold);border-radius:8px;padding:16px 18px;margin:18px 0}
+  .rules ul{margin:0;padding-inline-start:20px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
+  button{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#06251f;font:inherit;font-weight:700;padding:11px 20px;border-radius:4px;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .note{color:var(--muted);font-size:14px;margin:6px 0}
+  .updated{color:var(--accent);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 34px}
+  .card,.signal{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:8px;padding:18px}
+  .card .role{color:var(--gold);font-weight:700;margin:0}
+  .schedule{color:var(--accent);font-weight:700}
+  .card p{color:var(--muted)}
+  .signals{display:grid;gap:16px;margin-top:16px}
+  .signal-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start}
+  .coin{font-size:26px;font-weight:800;letter-spacing:.5px}
+  .badge{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:2px 9px;color:var(--muted);font-size:13px;background:#0d1426}
+  .summary{font-size:16px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+  .meta div{background:#0d1426;border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+  .meta dt{color:var(--muted);font-size:13px}
+  .meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  footer{color:var(--muted);border-top:1px solid var(--border);margin-top:38px;padding-top:18px;font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  @media (max-width:560px){.wrap{padding:16px 12px 36px}.card,.signal{padding:15px}button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>وكلاء العملات | إشعارات الفرص</h1>
+    <p class="subtitle">لوحة متابعة وكلاء عبدالله للعملات الرقمية، بإشراف Muse: المدير والمحقق والمدقق.</p>
+    <div class="rules" role="note" aria-label="قواعد اللوحة">
+      <ul>
+        <li><strong>تداول وهمي فقط، حلال، سبوت فقط.</strong></li>
+        <li><strong>Muse هو المدير والمحقق والمدقق</strong> قبل أي قرار.</li>
+        <li>لا ضمان ربح، ولا تنفيذ حقيقي، ولا وصول إلى محفظة أو منصة تداول.</li>
+        <li><strong>لا بيع وهمي قبل إخبار عبدالله وموافقته.</strong></li>
+      </ul>
+    </div>
+    <div class="actions">
+      <button id="notifyBtn" type="button">تفعيل إشعارات الفرص</button>
+      <span id="updatedAt" class="updated" aria-live="polite"></span>
+    </div>
+    <p id="notifyStatus" class="note" aria-live="polite">إشعارات المتصفح تعمل أثناء فتح هذه الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع تصل عند إغلاق الصفحة.</p>
+  </header>
+
+  <main>
+    <section aria-label="الوكلاء">
+      <h2>الوكلاء الأربعة</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>راصد الشموع</h3>
+          <p class="role">وكيل التحليل الفني والمؤشرات والشموع</p>
+          <p class="schedule">يومياً حوالي <span class="ltr">09:20</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
+          <p>يرصد المؤشرات والشموع واتجاه السوق، ولا يقترح دخولاً دون تأكيد واضح.</p>
+        </article>
+        <article class="card">
+          <h3>محقق الأخبار</h3>
+          <p class="role">وكيل تحليل الأخبار</p>
+          <p class="schedule">يومياً حوالي <span class="ltr">13:03</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
+          <p>يحقق في الأخبار المؤثرة ويميز بين الخبر الموثق والضجيج قبل أي ترشيح.</p>
+        </article>
+        <article class="card">
+          <h3>صياد الفرص</h3>
+          <p class="role">وكيل إيجاد الفرص</p>
+          <p class="schedule">يومياً حوالي <span class="ltr">18:42</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
+          <p>يبحث عن فرص سبوت حلال للمتابعة الوهمية، مع شرط دخول وهدف وإبطال واضحين.</p></article><article class="card"><h3>مدقق الحلال والمخاطر</h3><p class="role">تدقيق الحلال والمخاطر</p><p class="schedule">يومياً حوالي <span class="ltr">07:34</span> بتوقيت <span class="ltr">Europe/Berlin</span></p><p>يفحص منفعة المشروع، والتعرض للربا والإقراض والمقامرة، وآلية الستيكينغ/العائد، وتركز التوكن وعمليات فك القفل، والسيولة، ومخاطر الاختراق والدعاوى وإلغاء الإدراج. يصنف العملات: مقبولة مبدئياً / مشتبهة / مرفوضة، مع الأسباب والمصادر، دون إصدار فتوى قاطعة.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="الإشعارات والفرص">
+      <h2>أحدث الإشعارات والفرص</h2>
+      <p class="note">تُحدَّث القائمة تلقائياً كل 60 ثانية، وتظهر الأحدث أولاً. الأوقات بتوقيت Europe/Berlin.</p>
+      <div id="signals" class="signals" aria-live="polite"><p class="note">جارٍ تحميل الإشارات…</p></div>
+    </section>
+  </main>
+
+  <footer>هذه اللوحة للمتابعة والتعلم بالتداول الوهمي الحلال سبوت فقط. ليست نصيحة استثمارية، ولا ضمان ربح، ولا تنفيذ حقيقي. لا بيع وهمي قبل إخبار عبدالله وموافقته.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SEEN_KEY = 'cryptoAgentsDashboardSeenSignalIds';
+  var firstLoad = true;
+  var seenIds = new Set();
+  try {
+    var stored = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+    if (Array.isArray(stored)) stored.forEach(function (id) { seenIds.add(String(id)); });
+  } catch (e) { seenIds = new Set(); }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function formatBerlinTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || '');
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+      timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).format(d) + ' (Europe/Berlin)';
+  }
+  function field(label, value) {
+    if (value == null || value === '') return '';
+    return '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
+  }
+  function renderSignals(signals) {
+    var box = document.getElementById('signals');
+    if (!signals.length) {
+      box.innerHTML = '<p class="note">لا توجد إشارات بعد.</p>';
+      return;
+    }
+    box.innerHTML = signals.map(function (s) {
+      return '<article class="signal">'
+        + '<div class="signal-head"><div><span class="coin">' + escapeHtml(s.coin || '') + '</span> '
+        + '<span class="badge">' + escapeHtml(s.type || 'watch') + '</span></div>'
+        + '<span class="badge">' + escapeHtml(formatBerlinTime(s.created_at)) + '</span></div>'
+        + '<h3>' + escapeHtml(s.title || '') + '</h3>'
+        + '<p class="note">الوكيل: <strong>' + escapeHtml(s.agent || '') + '</strong></p>'
+        + '<p class="summary">' + escapeHtml(s.summary || '') + '</p>'
+        + '<dl class="meta">'
+        + field('الثقة', s.confidence)
+        + field('السعر', s.price)
+        + field('شرط الدخول', s.entry)
+        + field('الهدف', s.target)
+        + field('الإبطال', s.invalidation)
+        + '</dl></article>';
+    }).join('');
+  }
+  function notifyNew(signals) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    signals.forEach(function (s) {
+      try {
+        new Notification(String(s.title || s.coin || 'فرصة جديدة'), {
+          body: String((s.agent ? s.agent + ': ' : '') + (s.summary || '')),
+          tag: String(s.id || '')
+        });
+      } catch (e) { /* Browser declined to show it. */ }
+    });
+  }
+  function saveSeen() {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seenIds))); } catch (e) {}
+  }
+  async function loadData() {
+    try {
+      var res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var signals = Array.isArray(data.signals) ? data.signals.slice() : [];
+      signals.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      if (data.updated_at) {
+        document.getElementById('updatedAt').textContent = 'آخر تحديث: ' + formatBerlinTime(data.updated_at);
+      }
+      if (!firstLoad) {
+        notifyNew(signals.filter(function (s) { return s.id && !seenIds.has(String(s.id)); }));
+      }
+      signals.forEach(function (s) { if (s.id) seenIds.add(String(s.id)); });
+      saveSeen();
+      firstLoad = false;
+      renderSignals(signals);
+    } catch (err) {
+      document.getElementById('signals').innerHTML = '<p class="note">تعذر تحميل الإشارات الآن؛ ستتم إعادة المحاولة تلقائياً.</p>';
+    }
+  }
+  function updateNotifyStatus() {
+    var el = document.getElementById('notifyStatus');
+    var honest = 'إشعارات المتصفح تعمل أثناء فتح هذه الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع تصل عند إغلاق الصفحة.';
+    if (!('Notification' in window)) {
+      el.textContent = 'هذا المتصفح لا يدعم إشعارات المتصفح. ' + honest;
+    } else if (Notification.permission === 'granted') {
+      el.textContent = 'الإشعارات مفعلة للإشارات الجديدة التي تظهر بعد أول تحميل. ' + honest;
+    } else if (Notification.permission === 'denied') {
+      el.textContent = 'الإشعارات محظورة في إعدادات المتصفح لهذا الموقع. ' + honest;
+    } else {
+      el.textContent = honest;
+    }
+  }
+  document.getElementById('notifyBtn').addEventListener('click', async function () {
+    if (!('Notification' in window)) { updateNotifyStatus(); return; }
+    try { await Notification.requestPermission(); } catch (e) {}
+    updateNotifyStatus();
+  });
+  updateNotifyStatus();
+  loadData();
+  setInterval(loadData, 60000);
+})();
+</script>
+</body>
+</html>
