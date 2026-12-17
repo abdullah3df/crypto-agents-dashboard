@@ -112,7 +112,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margi
 @media(min-width:760px){.agents{grid-template-columns:repeat(3,1fr)}.signals{grid-template-columns:1fr 1fr}.hero .char{width:150px;flex-basis:150px}.brand h1{font-size:25px}}
 @media(max-width:430px){.brand small,.clock small{display:none}.hero .char{width:92px;flex-basis:92px}.hero h2{font-size:20px}.agent .char{width:86px;height:86px}.zones{grid-template-columns:1fr}.seg button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+/* Hierarchy fix: compact header, equal agent cards, safe-area nav clearance */ .wrap{padding-bottom:calc(122px + env(safe-area-inset-bottom))} .bottomnav{bottom:calc(10px + env(safe-area-inset-bottom))} .chips .chip:nth-child(3){order:1}.chips .chip:nth-child(2){order:2}.chips .chip:nth-child(1){order:3} .agents{grid-auto-rows:1fr} .agent{display:flex;flex-direction:column;align-items:center;height:100%} .agent .char{display:flex;align-items:flex-end;justify-content:center} .agent .name{display:flex;align-items:center;justify-content:center;min-height:2.7em} .agent .role{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:1.55em} .agent .meta{margin-top:auto;padding-top:8px;width:100%} @media(max-width:640px){ .wrap{padding:10px 10px calc(128px + env(safe-area-inset-bottom))} .topbar{top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand gear" "clock clock";gap:6px 10px;padding:9px 11px;margin-bottom:10px;border-radius:16px} .brand{grid-area:brand;gap:9px}.brand img{width:36px;height:36px;border-radius:10px}.brand h1{font-size:20px}.brand small{display:none} .gear{grid-area:gear;width:42px;height:42px;font-size:20px;border-radius:12px} .clock{grid-area:clock;display:flex;align-items:baseline;gap:7px;text-align:start;border-top:1px solid rgba(255,255,255,.14);padding-top:6px;min-width:0} .clock b{display:inline;font-size:15px;white-space:nowrap}.clock small{display:inline;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .banner{margin-bottom:10px;padding:10px 12px;font-size:14px} .hero{gap:11px;padding:13px;margin-bottom:10px} .hero .char{width:82px;flex-basis:82px} .hero h2{font-size:19px;line-height:1.35}.hero p{font-size:13px;line-height:1.55} .chips{gap:6px;margin-top:8px}.chip{font-size:12px;padding:5px 8px;border-radius:9px} .agents{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .agent{padding:12px 9px;border-radius:18px;min-height:238px} .agent:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center} .agent .char{width:98px;height:106px} .agent .name{font-size:16px;line-height:1.35} .agent .role{font-size:12.5px} .agent .meta{gap:6px}.status{font-size:12px;padding:4px 8px} .count{top:8px;inset-inline-start:8px;min-width:27px;padding:2px 7px;font-size:13px;border-radius:9px} .latest{flex-direction:column;align-items:stretch;gap:9px;padding:12px}.latest span{min-width:0}.latest .btn{width:100%} .rules-strip{font-size:12.5px;padding:10px;line-height:1.6} .seg{grid-template-columns:repeat(2,1fr);gap:7px;padding:7px} .toolbar{grid-template-columns:1fr;gap:8px} .zones{grid-template-columns:1fr} .signal{padding:13px}.sig-head{gap:7px}.decision{font-size:16px} .bottomnav{width:calc(100% - 16px);padding:6px;gap:6px;border-radius:16px} .bottomnav button{padding:11px 4px;font-size:14.5px;border-radius:12px} .drawer{width:min(94vw,390px);padding:16px 16px calc(18px + env(safe-area-inset-bottom))} } @media(max-width:380px){ .brand h1{font-size:18px}.hero .char{width:70px;flex-basis:70px}.hero h2{font-size:17px} .agent{min-height:226px;padding:11px 7px}.agent .char{width:88px;height:96px} .agent .name{font-size:15px}.agent .role{font-size:11.5px} } </style>
 </head>
 <body>
 <div class="wrap">
@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margi
 <div id="banner" class="banner" role="status"></div>
 <main>
 <section id="view-agents" aria-label="الوكلاء">
-<div class="card hero"><div class="char" id="museChar"></div><div><h2>Muse — القائد والمدير 👑</h2><p>يراجع عمل الوكلاء الخمسة، يطبق فيتو الحلال والمخاطر، ولا بيع ورقي قبل موافقة عبدالله.</p><div class="chips"><span class="chip mint" id="statSignals">الإشارات: …</span><span class="chip gold" id="statNext">الوكيل التالي: …</span><span class="chip" id="statUpdated">آخر تحديث: …</span></div></div></div>
+<div class="card hero"><div class="char" id="museChar"></div><div><h2>Muse — المدير والمحقق والمدقق 👑</h2><p>يراجع عمل الوكلاء الخمسة، يطبق فيتو الحلال والمخاطر، ولا بيع ورقي قبل موافقة عبدالله.</p><div class="chips"><span class="chip mint" id="statSignals">الإشارات: …</span><span class="chip gold" id="statNext">الوكيل التالي: …</span><span class="chip" id="statUpdated">آخر تحديث: …</span></div></div></div>
 <div class="agents" id="agents"></div>
 <div class="card latest" id="latest"></div>
 <p class="rules-strip">🛡️ حلال سبوت فقط · بلا رافعة أو فوائد أو عقود · تداول وهمي · ليست نصيحة استثمارية</p>
@@ -153,7 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margi
 <label for="q">بحث</label><input type="search" id="q" placeholder="عملة، وكيل، كلمة…">
 <label for="coinSel">العملة</label><select id="coinSel"><option value="all">كل العملات</option></select>
 <label for="typeSel">نوع الإشارة</label><select id="typeSel"><option value="all">كل الأنواع</option><option value="opportunity">فرصة</option><option value="alert">تنبيه</option><option value="report">تقرير</option></select>
-<label for="sortSel">الفرز</label><select id="sortSel"><option value="new">الأحدث</option><option value="confidence">الأعلى ثقة</option><option value="risk">الأقل مخاطرة</option></select>
+<label for="sortSel">الفرز</label><select id="sortSel"><option value="new">الأهم ثم الأحدث</option><option value="confidence">الأعلى ثقة</option><option value="risk">الأقل مخاطرة</option></select>
 <p><button type="button" class="btn ghost" data-act="reset">إعادة تعيين الفلاتر</button></p>
 <h3>🕒 حداثة البيانات</h3><p class="note" id="freshness">…</p>
 <h3>📱 التثبيت والأيقونة</h3>
@@ -169,11 +169,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margi
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AGENTS=[
-{name:'مدقق الحلال والمخاطر',time:'07:34',kind:'guardian',color:'#34d399',role:'فارس الدرع — الحلال والمخاطر والفيتو'},
-{name:'راصد الشموع',time:'09:20',kind:'scout',color:'#38d6e8',role:'كشاف الشموع — مؤشرات ونقاط دخول'},
-{name:'محقق العملة',time:'11:48',kind:'detective',color:'#b18cff',role:'المحقق — فحص العملة والمشروع'},
-{name:'محقق الأخبار',time:'13:03',kind:'reporter',color:'#2ee6a8',role:'المراسل — الأخبار وإشارات السوق'},
-{name:'صياد الفرص',time:'18:42',kind:'hunter',color:'#ff9a3d',role:'الصياد — اقتناص الفرص والأهداف'}];
+{name:'مدقق الحلال والمخاطر',time:'07:34',kind:'guardian',color:'#34d399',role:'فحص الشرعية والمخاطر'},
+{name:'راصد الشموع',time:'09:20',kind:'scout',color:'#38d6e8',role:'الزخم والشموع الفنية'},
+{name:'محقق العملة',time:'11:48',kind:'detective',color:'#b18cff',role:'البحث الأساسي للعملة'},
+{name:'محقق الأخبار',time:'13:03',kind:'reporter',color:'#2ee6a8',role:'رصد الأخبار والمحفزات'},
+{name:'صياد الفرص',time:'18:42',kind:'hunter',color:'#ff9a3d',role:'اقتناص الفرص والأهداف'}];
 const FALLBACK={schema_version:'1.2',updated_at:'2026-12-14T12:00:00+01:00',signals:[
 {id:'akt-watch',type:'opportunity',agent:'صياد الفرص',coin:'AKT',created_at:'2026-12-14T18:42:00+01:00',title:'AKT — للمراقبة',summary:'للمراقبة، لا إشارة دخول مؤكدة.',confidence:'منخفضة',confidence_score:30,risk_score:55,halal_status:'مصنفة حلالاً في مصدر الفحص',price:'حوالي $0.35',trade_mode:'investment',action:'wait',entry_zone:'غير محدد بعد — بانتظار تأكيد المؤشرات والشموع',exit_zone:'يحدد عند الدخول',stop_loss:'يحدد عند الدخول',current_condition:'للمراقبة، لا إشارة دخول مؤكدة'},
 {id:'fet-quick',type:'opportunity',agent:'راصد الشموع',coin:'FET',created_at:'2026-12-14T09:20:00+01:00',title:'FET — مضاربة سريعة مشروطة',summary:'انتظار إغلاق فوق المقاومة مع تأكيد.',confidence:'منخفضة',confidence_score:30,risk_score:70,halal_status:'يلزم التحقق من الحلال أولاً',price:'حوالي $0.078–$0.080',trade_mode:'quick',action:'wait',entry_zone:'إغلاق فوق $0.0867 مع شمعة تأكيد وRSI فوق 30 وحجم',exit_zone:'$0.095 ثم $0.105',stop_loss:'إغلاق تحت $0.0774',take_profit_1:'$0.095',take_profit_2:'$0.105',current_condition:'بانتظار التأكيد والتحقق من الحلال'},
@@ -217,7 +217,7 @@ function filtered(){
   return true});
  if(state.sort==='confidence')list.sort((a,b)=>b._conf-a._conf);
  else if(state.sort==='risk')list.sort((a,b)=>a._risk-b._risk);
- else list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ else{const rank=s=>({enter_paper:0,exit_paper_after_approval:1,hold_paper:2,no_entry:3,wait:4}[s._action]??5);list.sort((a,b)=>(rank(a)-rank(b))||(new Date(b.created_at||0)-new Date(a.created_at||0)));}
  return list;
 }
 function signalCard(s){
