@@ -906,7 +906,7 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=11').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv11'))return;sessionStorage.setItem('swv11','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=12').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv12'))return;sessionStorage.setItem('swv12','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
@@ -954,5 +954,25 @@ if(el.textContent!==t)el.textContent=t;
 }
 fixRadar();
 setInterval(fixRadar,1000);
+})();
+</script>
+
+<style>.radar-card{height:288px!important}.radar{width:136px!important;height:136px!important;flex-basis:136px!important}.radar-note{display:none!important}@media(max-width:359px){.radar{width:124px!important;height:124px!important;flex-basis:124px!important}}</style>
+<script>
+(function(){
+function fix(){
+var el=document.getElementById('radarText');
+if(!el)return;
+var coins={};
+try{(state.signals||[]).forEach(function(s){if(s.coin)coins[s.coin]=1;});}catch(e){}
+var t='يرصد الوكلاء الآن '+Object.keys(coins).length+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.';
+if(el.textContent!==t)el.textContent=t;
+var note=document.querySelector('.radar-note');
+if(note)note.style.display='none';
+}
+fix();
+var el=document.getElementById('radarText');
+if(el&&window.MutationObserver){new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true});}
+setInterval(fix,500);
 })();
 </script>
