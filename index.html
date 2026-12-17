@@ -6,204 +6,342 @@
 <title>وكلاء العملات | إشعارات الفرص</title>
 <meta name="description" content="لوحة وكلاء العملات: تداول وهمي، حلال، سبوت فقط.">
 <style>
-  :root{color-scheme:dark;--bg:#0b1020;--panel:#141b31;--panel2:#10172a;--text:#f2f5ff;--muted:#aab6d3;--accent:#2dd4bf;--gold:#f5c451;--danger:#fb7185;--border:#2a3658}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2b52 0,var(--bg) 55%);color:var(--text);line-height:1.75}
-  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
-  header{padding:28px 0 8px}
-  h1{margin:0 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.25}
-  h2{margin:0 0 8px;font-size:24px}
-  h3{margin:0 0 6px;font-size:20px}
-  .subtitle{color:var(--muted);margin:0 0 18px;font-size:17px}
-  .rules{background:var(--panel);border:1px solid var(--border);border-inline-start:5px solid var(--gold);border-radius:8px;padding:16px 18px;margin:18px 0}
-  .rules ul{margin:0;padding-inline-start:20px}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
-  button{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#06251f;font:inherit;font-weight:700;padding:11px 20px;border-radius:4px;cursor:pointer}
-  button:hover{filter:brightness(1.08)}
-  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .note{color:var(--muted);font-size:14px;margin:6px 0}
-  .updated{color:var(--accent);font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 34px}
-  .card,.signal{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:8px;padding:18px}
-  .card .role{color:var(--gold);font-weight:700;margin:0}
-  .schedule{color:var(--accent);font-weight:700}
-  .card p{color:var(--muted)}
-  .signals{display:grid;gap:16px;margin-top:16px}
-  .signal-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start}
-  .coin{font-size:26px;font-weight:800;letter-spacing:.5px}
-  .badge{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:2px 9px;color:var(--muted);font-size:13px;background:#0d1426}
-  .summary{font-size:16px}
-  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
-  .meta div{background:#0d1426;border:1px solid var(--border);border-radius:6px;padding:10px 12px}
-  .meta dt{color:var(--muted);font-size:13px}
-  .meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-  footer{color:var(--muted);border-top:1px solid var(--border);margin-top:38px;padding-top:18px;font-size:14px}
-  .ltr{direction:ltr;unicode-bidi:isolate}
-  @media (max-width:560px){.wrap{padding:16px 12px 36px}.card,.signal{padding:15px}button{width:100%}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141b31;--panel2:#10172a;--text:#f2f5ff;--muted:#aab6d3;--accent:#2dd4bf;--gold:#f5c451;--danger:#fb7185;--green:#34d399;--yellow:#facc15;--red:#f87171;--border:#2a3658}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2b52 0,var(--bg) 55%);color:var(--text);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
+h1{margin:6px 0 2px;font-size:clamp(26px,6vw,44px);line-height:1.25;text-align:center}
+h2{margin:0 0 10px;font-size:23px}h3{margin:4px 0;font-size:19px}
+.subtitle{color:var(--muted);text-align:center;margin:0 0 12px}
+button{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#06251f;font:inherit;font-weight:700;padding:10px 16px;border-radius:4px;cursor:pointer;min-height:44px}
+button:hover{filter:brightness(1.08)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{background:#0d1426;color:var(--text);border-color:var(--border)}
+button[aria-pressed="true"]{box-shadow:0 0 0 3px #fff inset}
+.topbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(11,16,32,.94);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.clock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:4px;padding:4px 10px;background:#0d1426;font-size:14px;font-weight:700}
+.rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.rules .chip{border-color:var(--gold)}
+.note{color:var(--muted);font-size:14px}.updated{color:var(--accent);font-weight:700}
+.banner{display:none;border:2px solid var(--gold);background:#2a2110;border-radius:6px;padding:10px 14px;margin:12px 0;font-weight:700}
+.banner.show{display:block}.banner.stale{border-color:var(--red);background:#2b1218}
+.hub{text-align:center;margin-top:8px}
+.muse{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(180deg,#1e2a4d,var(--panel));color:var(--text);border:2px solid var(--gold);border-radius:6px;padding:14px 26px;position:relative}
+.muse .big{font-size:30px;font-weight:900}.muse svg{width:54px;height:54px;color:var(--gold)}
+.connector{width:4px;height:34px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--gold) 0 8px,transparent 8px 16px);background-size:100% 32px;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:0 32px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,196,81,.55)}70%{box-shadow:0 0 0 14px rgba(245,196,81,0)}100%{box-shadow:0 0 0 0 rgba(245,196,81,0)}}
+.pulse{animation:pulse 1.8s infinite}
+.agents{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.agent{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--text);border:2px solid var(--c);border-radius:6px;padding:14px 6px 10px;min-height:150px;position:relative}
+.agent:nth-child(4),.agent:nth-child(5){grid-column:span 3}
+.agent svg{width:58px;height:58px;color:var(--c)}
+.agent .name{font-size:17px;font-weight:800;line-height:1.35}
+.agent .time{font-variant-numeric:tabular-nums;color:var(--c);font-weight:800}
+.agent .status{font-size:13px;color:var(--muted);font-weight:700}
+.agent .count{position:absolute;top:6px;inset-inline-start:6px;background:var(--c);color:#0b1020;border-radius:4px;min-width:26px;padding:0 6px;font-weight:900}
+.agent.sel{background:#1d2b52;box-shadow:0 0 0 3px #fff inset}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-inline-end:5px}
+.dot.next{background:var(--green)}.dot.done{background:var(--accent)}
+.detail{display:none;border:2px solid var(--border);border-radius:6px;background:var(--panel);padding:12px 16px;margin-top:12px}
+.detail.show{display:block}
+.timeline{display:flex;justify-content:space-between;gap:4px;margin:18px 2px 4px;position:relative;text-align:center}
+.timeline:before{content:"";position:absolute;top:13px;inset-inline:4%;height:4px;background:var(--border);border-radius:2px}
+.step{position:relative;flex:1;font-size:12px;color:var(--muted);font-weight:700}
+.step .pt{width:26px;height:26px;margin:0 auto 3px;border-radius:50%;border:3px solid var(--c);background:#0d1426;display:grid;place-items:center;font-size:13px}
+.step.done{color:var(--accent)}.step.next{color:var(--green)}.step.next .pt{background:var(--green);color:#06251f}
+.nextbox{text-align:center;font-size:18px;font-weight:800;margin:6px 0 18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filters input,.filters select{background:#0d1426;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:10px;font:inherit;min-height:44px}
+.filters input{flex:1;min-width:150px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chips button{white-space:nowrap;background:#0d1426;color:var(--text);border-color:var(--border);padding:7px 14px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:#06251f}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:8px}
+.signal{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-inline-start:6px solid var(--tc,var(--accent));border-radius:6px;padding:16px}
+.signal-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.coin{font-size:30px;font-weight:900;letter-spacing:.5px;background:#0d1426;border:2px solid var(--tc,var(--accent));border-radius:4px;padding:0 12px}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:2px 9px;color:var(--muted);font-size:13px;background:#0d1426;font-weight:700}
+.badge.type{color:#0b1020;background:var(--tc,var(--accent));border-color:transparent;font-size:15px}
+.meter{margin:10px 0}.meter .lab{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.bar{height:16px;background:#0d1426;border:1px solid var(--border);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,var(--accent))}
+.blocks{display:flex;gap:5px}.blocks i{flex:1;height:16px;border-radius:3px;background:#0d1426;border:1px solid var(--border)}
+.blocks i.on1{background:var(--green)}.blocks i.on2{background:var(--yellow)}.blocks i.on3{background:var(--red)}
+.track{position:relative;height:14px;background:#0d1426;border:1px solid var(--border);border-radius:3px;margin-top:4px}
+.track i{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--gold);border-radius:3px}
+.track b{position:absolute;top:-5px;width:6px;height:22px;background:#fff;border-radius:2px;transform:translateX(50%)}
+[dir="rtl"] .track b{transform:translateX(-50%)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.meta div{background:#0d1426;border:1px solid var(--border);border-radius:4px;padding:9px 12px}
+.meta dt{color:var(--muted);font-size:13px}.meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cardbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cardbtns button{flex:1}
+footer{color:var(--muted);border-top:1px solid var(--border);margin-top:34px;padding-top:16px;font-size:14px;text-align:center}
+bdi{font-variant-numeric:tabular-nums}
+@media(min-width:820px){.agents{grid-template-columns:repeat(5,1fr)}.agent,.agent:nth-child(4),.agent:nth-child(5){grid-column:span 1}}
+@media(max-width:560px){.agent svg{width:48px;height:48px}.agent .name{font-size:15px}.clock{font-size:20px}.topbar button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>وكلاء العملات | إشعارات الفرص</h1>
-    <p class="subtitle">لوحة متابعة وكلاء عبدالله للعملات الرقمية، بإشراف Muse: المدير والمحقق والمدقق.</p>
-    <div class="rules" role="note" aria-label="قواعد اللوحة">
-      <ul>
-        <li><strong>تداول وهمي فقط، حلال، سبوت فقط.</strong></li>
-        <li><strong>Muse هو المدير والمحقق والمدقق</strong> قبل أي قرار.</li>
-        <li>لا ضمان ربح، ولا تنفيذ حقيقي، ولا وصول إلى محفظة أو منصة تداول.</li>
-        <li><strong>لا بيع وهمي قبل إخبار عبدالله وموافقته.</strong></li>
-      </ul>
-    </div>
-    <div class="actions">
-      <button id="notifyBtn" type="button">تفعيل إشعارات الفرص</button>
-      <span id="updatedAt" class="updated" aria-live="polite"></span>
-    </div>
-    <p id="notifyStatus" class="note" aria-live="polite">إشعارات المتصفح تعمل أثناء فتح هذه الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع تصل عند إغلاق الصفحة.</p>
-  </header>
-
-  <main>
-    <section aria-label="الوكلاء">
-      <h2>الوكلاء الخمسة</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>راصد الشموع</h3>
-          <p class="role">وكيل التحليل الفني والمؤشرات والشموع</p>
-          <p class="schedule">يومياً حوالي <span class="ltr">09:20</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
-          <p>يرصد المؤشرات والشموع واتجاه السوق، ولا يقترح دخولاً دون تأكيد واضح.</p>
-        </article>
-        <article class="card">
-          <h3>محقق الأخبار</h3>
-          <p class="role">وكيل تحليل الأخبار</p>
-          <p class="schedule">يومياً حوالي <span class="ltr">13:03</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
-          <p>يحقق في الأخبار المؤثرة ويميز بين الخبر الموثق والضجيج قبل أي ترشيح.</p>
-        </article>
-        <article class="card">
-          <h3>صياد الفرص</h3>
-          <p class="role">وكيل إيجاد الفرص</p>
-          <p class="schedule">يومياً حوالي <span class="ltr">18:42</span> بتوقيت <span class="ltr">Europe/Berlin</span></p>
-          <p>يبحث عن فرص سبوت حلال للمتابعة الوهمية، مع شرط دخول وهدف وإبطال واضحين.</p></article><article class="card"><h3>مدقق الحلال والمخاطر</h3><p class="role">تدقيق الحلال والمخاطر</p><p class="schedule">يومياً حوالي <span class="ltr">07:34</span> بتوقيت <span class="ltr">Europe/Berlin</span></p><p>يفحص منفعة المشروع، والتعرض للربا والإقراض والمقامرة، وآلية الستيكينغ/العائد، وتركز التوكن وعمليات فك القفل، والسيولة، ومخاطر الاختراق والدعاوى وإلغاء الإدراج. يصنف العملات: مقبولة مبدئياً / مشتبهة / مرفوضة، مع الأسباب والمصادر، دون إصدار فتوى قاطعة.</p></article><article class="card"><h3>محقق العملة</h3><p class="role">التحقيق في مشكلات العملة قبل أي فرصة</p><p class="schedule">يومياً حوالي <span class="ltr">11:48</span> بتوقيت <span class="ltr">Europe/Berlin</span></p><p>يحقق قبل أي فرصة في: الفريق والشفافية، وتركز الحيتان، وفك القفل والتضخم، والسيولة والحجم الحقيقيين، والاختراقات، والدعاوى، وإلغاء الإدراج وتحذيرات المنصات، وتوقف التطوير، والوعود الكاذبة، والتداول الوهمي الحجمي (wash trading)، وعلامات السحب المفاجئ (rug pull). يصنف المخاطر: منخفضة / متوسطة / عالية / مرفوضة، مع الأدلة والمصادر.</p>
-        </article>
-      </div>
-    </section>
-
-    <section aria-label="الإشعارات والفرص">
-      <h2>أحدث الإشعارات والفرص</h2>
-      <p class="note">تُحدَّث القائمة تلقائياً كل 60 ثانية، وتظهر الأحدث أولاً. الأوقات بتوقيت Europe/Berlin.</p>
-      <div id="signals" class="signals" aria-live="polite"><p class="note">جارٍ تحميل الإشارات…</p></div>
-    </section>
-  </main>
-
-  <footer>هذه اللوحة للمتابعة والتعلم بالتداول الوهمي الحلال سبوت فقط. ليست نصيحة استثمارية، ولا ضمان ربح، ولا تنفيذ حقيقي. لا بيع وهمي قبل إخبار عبدالله وموافقته.</footer>
+<div class="topbar">
+<span class="chip">📄 تداول ورقي فقط</span>
+<span class="clock" aria-label="الساعة الآن بتوقيت برلين"><bdi dir="ltr" id="clock">--:--:--</bdi></span>
+<span class="chip">🇩🇪 <bdi dir="ltr">Europe/Berlin</bdi></span>
+<button id="notifyBtn" type="button" aria-label="تفعيل إشعارات الفرص">🔔 تفعيل الإشعارات</button>
+<button id="critBtn" type="button" class="ghost" aria-pressed="false" aria-label="إشعارات مهمة فقط">⚠️ مهمة فقط</button>
 </div>
-
+<header>
+<h1>🤖 وكلاء العملات</h1>
+<p class="subtitle">اضغط أي وكيل لترى إشاراته 👇</p>
+<div class="rules" role="note" aria-label="قواعد اللوحة">
+<span class="chip">🟢 حلال · سبوت فقط</span><span class="chip">🚫 لا رافعة ولا فوائد</span>
+<span class="chip">🚫 لا محفظة ولا منصة</span><span class="chip">⏸️ لا بيع وهمي قبل موافقة عبدالله</span>
+<span class="chip">🎯 هدف التضاعف — بلا ضمان</span>
+</div>
+<p style="text-align:center;margin:4px 0"><span id="updatedAt" class="updated" aria-live="polite"></span></p>
+<p id="notifyStatus" class="note" style="text-align:center" aria-live="polite"></p>
+<div id="newBanner" class="banner" role="status"></div>
+<div id="staleBanner" class="banner stale" role="alert"></div>
+</header>
+<main>
+<section class="hub" aria-label="مركز القيادة والوكلاء الخمسة">
+<button id="museBtn" type="button" class="muse pulse" aria-label="Muse المدير والمحقق والمدقق — اضغط لعرض كل الإشارات">
+<span id="museIcon" aria-hidden="true"></span><span class="big">Muse</span>
+<span>👑 المدير والمحقق والمدقق</span><span class="note">اضغط هنا = عرض الكل</span>
+</button>
+<div class="connector" aria-hidden="true"></div>
+<div id="agents" class="agents"></div>
+<div id="agentDetail" class="detail" aria-live="polite"></div>
+<div id="timeline" class="timeline" aria-label="جدول الوكلاء اليوم"></div>
+<p id="nextBox" class="nextbox" aria-live="polite"></p>
+</section>
+<section aria-label="الإشعارات والفرص">
+<h2>📡 الإشارات والفرص</h2>
+<div class="filters">
+<input id="search" type="search" placeholder="🔎 ابحث: عملة أو كلمة…" aria-label="بحث في الإشارات">
+<select id="sort" aria-label="ترتيب الإشارات"><option value="new">الأحدث أولاً</option><option value="conf">الأعلى ثقة</option></select>
+<button id="clearBtn" type="button" class="ghost">✖ مسح الفلاتر</button>
+</div>
+<div id="typeChips" class="chips" aria-label="فلتر حسب النوع"></div>
+<div id="coinChips" class="chips" aria-label="فلتر حسب العملة"></div>
+<p id="countLine" class="note" aria-live="polite"></p>
+<div id="signals" class="signals"><p class="note">جارٍ تحميل الإشارات…</p></div>
+</section>
+</main>
+<footer>تداول وهمي حلال سبوت فقط · ليست نصيحة استثمارية · لا ضمان ربح · لا تنفيذ حقيقي · ⏸️ لا بيع وهمي قبل إخبار عبدالله وموافقته.<br>الإشعارات تعمل فقط أثناء فتح هذه الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع عند إغلاق الصفحة.</footer>
+</div>
 <script>
-(function () {
-  'use strict';
-  var SEEN_KEY = 'cryptoAgentsDashboardSeenSignalIds';
-  var firstLoad = true;
-  var seenIds = new Set();
-  try {
-    var stored = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
-    if (Array.isArray(stored)) stored.forEach(function (id) { seenIds.add(String(id)); });
-  } catch (e) { seenIds = new Set(); }
-
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
-    });
-  }
-  function formatBerlinTime(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso || '');
-    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
-      timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).format(d) + ' (Europe/Berlin)';
-  }
-  function field(label, value) {
-    if (value == null || value === '') return '';
-    return '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
-  }
-  function renderSignals(signals) {
-    var box = document.getElementById('signals');
-    if (!signals.length) {
-      box.innerHTML = '<p class="note">لا توجد إشارات بعد.</p>';
-      return;
-    }
-    box.innerHTML = signals.map(function (s) {
-      return '<article class="signal">'
-        + '<div class="signal-head"><div><span class="coin">' + escapeHtml(s.coin || '') + '</span> '
-        + '<span class="badge">' + escapeHtml(s.type || 'watch') + '</span></div>'
-        + '<span class="badge">' + escapeHtml(formatBerlinTime(s.created_at)) + '</span></div>'
-        + '<h3>' + escapeHtml(s.title || '') + '</h3>'
-        + '<p class="note">الوكيل: <strong>' + escapeHtml(s.agent || '') + '</strong></p>'
-        + '<p class="summary">' + escapeHtml(s.summary || '') + '</p>'
-        + '<dl class="meta">'
-        + field('الثقة', s.confidence)
-        + field('السعر', s.price)
-        + field('شرط الدخول', s.entry)
-        + field('الهدف', s.target)
-        + field('الإبطال', s.invalidation)
-        + '</dl></article>';
-    }).join('');
-  }
-  function notifyNew(signals) {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    signals.forEach(function (s) {
-      try {
-        new Notification(String(s.title || s.coin || 'فرصة جديدة'), {
-          body: String((s.agent ? s.agent + ': ' : '') + (s.summary || '')),
-          tag: String(s.id || '')
-        });
-      } catch (e) { /* Browser declined to show it. */ }
-    });
-  }
-  function saveSeen() {
-    try { localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seenIds))); } catch (e) {}
-  }
-  async function loadData() {
-    try {
-      var res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var signals = Array.isArray(data.signals) ? data.signals.slice() : [];
-      signals.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
-      if (data.updated_at) {
-        document.getElementById('updatedAt').textContent = 'آخر تحديث: ' + formatBerlinTime(data.updated_at);
-      }
-      if (!firstLoad) {
-        notifyNew(signals.filter(function (s) { return s.id && !seenIds.has(String(s.id)); }));
-      }
-      signals.forEach(function (s) { if (s.id) seenIds.add(String(s.id)); });
-      saveSeen();
-      firstLoad = false;
-      renderSignals(signals);
-    } catch (err) {
-      document.getElementById('signals').innerHTML = '<p class="note">تعذر تحميل الإشارات الآن؛ ستتم إعادة المحاولة تلقائياً.</p>';
-    }
-  }
-  function updateNotifyStatus() {
-    var el = document.getElementById('notifyStatus');
-    var honest = 'إشعارات المتصفح تعمل أثناء فتح هذه الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع تصل عند إغلاق الصفحة.';
-    if (!('Notification' in window)) {
-      el.textContent = 'هذا المتصفح لا يدعم إشعارات المتصفح. ' + honest;
-    } else if (Notification.permission === 'granted') {
-      el.textContent = 'الإشعارات مفعلة للإشارات الجديدة التي تظهر بعد أول تحميل. ' + honest;
-    } else if (Notification.permission === 'denied') {
-      el.textContent = 'الإشعارات محظورة في إعدادات المتصفح لهذا الموقع. ' + honest;
-    } else {
-      el.textContent = honest;
-    }
-  }
-  document.getElementById('notifyBtn').addEventListener('click', async function () {
-    if (!('Notification' in window)) { updateNotifyStatus(); return; }
-    try { await Notification.requestPermission(); } catch (e) {}
-    updateNotifyStatus();
+(function(){
+'use strict';
+var ICONS={
+muse:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 44 L14 18 L28 32 L32 12 L36 32 L50 18 L56 44 Z" fill="currentColor" fill-opacity=".25"/><rect x="10" y="48" width="44" height="6" fill="currentColor"/></svg>',
+shield:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M32 5 L54 13 V30 C54 45 44 54 32 59 C20 54 10 45 10 30 V13 Z" fill="currentColor" fill-opacity=".2"/><path d="M21 32 L29 40 L44 23" stroke-linecap="round"/></svg>',
+candles:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M14 8 V34 M32 16 V50 M50 6 V28"/><rect x="7" y="15" width="14" height="13" fill="#34d399" stroke="none"/><rect x="25" y="26" width="14" height="15" fill="#f87171" stroke="none"/><rect x="43" y="11" width="14" height="11" fill="#34d399" stroke="none"/><path d="M6 57 H58"/></svg>',
+search:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="27" cy="27" r="17" fill="currentColor" fill-opacity=".18"/><path d="M18 27 a9 9 0 0 1 9-9"/><circle cx="27" cy="27" r="3" fill="currentColor"/><path d="M40 40 L56 56" stroke-width="7"/></svg>',
+news:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><rect x="8" y="12" width="34" height="42" fill="currentColor" fill-opacity=".18"/><path d="M15 22 H35 M15 31 H35 M15 40 H28"/><path d="M48 24 a12 12 0 0 1 0 18 M54 17 a20 20 0 0 1 0 32"/></svg>',
+target:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="15" fill="currentColor" fill-opacity=".2"/><circle cx="32" cy="32" r="5" fill="currentColor"/><path d="M32 2 V14 M32 50 V62 M2 32 H14 M50 32 H62" stroke-linecap="round"/></svg>'};
+var AGENTS=[
+{id:'halal',match:'مدقق الحلال',name:'مدقق الحلال والمخاطر',icon:'shield',color:'#f5c451',time:'07:34',mins:454,role:'🛡️ يفحص: حلال أم مشتبهة أم مرفوضة؟ الربا والإقراض والمقامرة والستيكينغ وتركز التوكن وفك القفل والسيولة والاختراق والدعاوى وإلغاء الإدراج — بأسباب ومصادر، دون فتوى قاطعة.'},
+{id:'candles',match:'راصد الشموع',name:'راصد الشموع',icon:'candles',color:'#38bdf8',time:'09:20',mins:560,role:'🕯️ يرصد المؤشرات والشموع واتجاه السوق، ولا يقترح دخولاً دون تأكيد واضح.'},
+{id:'coin',match:'محقق العملة',name:'محقق العملة',icon:'search',color:'#c084fc',time:'11:48',mins:708,role:'🔎 يحقق في مشكلات العملة: الفريق والحيتان وفك القفل والسيولة والاختراق والدعاوى وتوقف التطوير والوعود الكاذبة وwash trading وعلامات rug pull. يصنف المخاطر: منخفضة / متوسطة / عالية / مرفوضة.'},
+{id:'news',match:'محقق الأخبار',name:'محقق الأخبار',icon:'news',color:'#2dd4bf',time:'13:03',mins:783,role:'📰 يحقق في الأخبار المؤثرة ويميز الخبر الموثق من الضجيج قبل أي ترشيح.'},
+{id:'hunter',match:'صياد الفرص',name:'صياد الفرص',icon:'target',color:'#fb923c',time:'18:42',mins:1122,role:'🎯 يبحث عن فرص سبوت حلال للمتابعة الوهمية، بشرط دخول وهدف وإبطال واضحين.'}];
+var TYPES={watch:['👀 مراقبة','#38bdf8'],opportunity:['🎯 فرصة','#34d399'],alert:['⚠️ تنبيه','#facc15'],danger:['🛑 خطر','#f87171'],paper_open:['🟢 فتح وهمي','#34d399'],paper_close:['⏸️ إغلاق بانتظار الموافقة','#fb923c'],blocked:['✕ محجوب','#f87171']};
+var state={signals:[],agent:'',type:'',coin:'',q:'',sort:'new',expanded:{},updatedAt:''};
+var SEEN='cryptoAgentsDashboardSeenSignalIds',CRIT='cryptoAgentsCriticalOnly',firstLoad=true,seen=new Set(),unread=0;
+try{(JSON.parse(localStorage.getItem(SEEN)||'[]')).forEach(function(i){seen.add(String(i))})}catch(e){}
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function bdi(text){var b=el('bdi',null,String(text));b.setAttribute('dir','ltr');return b}
+function agentOf(s){for(var i=0;i<AGENTS.length;i++)if(String(s.agent||'').indexOf(AGENTS[i].match)>-1)return AGENTS[i];return null}
+function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return String(iso||'');return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
+function berlinNow(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=+x.value});return o}
+function nextAgent(){var n=berlinNow(),cur=n.hour*60+n.minute;for(var i=0;i<AGENTS.length;i++)if(AGENTS[i].mins>cur)return{a:AGENTS[i],tomorrow:false};return{a:AGENTS[0],tomorrow:true}}
+function tick(){
+ var n=berlinNow(),pad=function(x){return String(x).padStart(2,'0')};
+ $('clock').textContent=pad(n.hour)+':'+pad(n.minute)+':'+pad(n.second);
+ var nx=nextAgent(),curSec=n.hour*3600+n.minute*60+n.second,target=nx.a.mins*60+(nx.tomorrow?86400:0),diff=Math.max(0,target-curSec);
+ var hh=Math.floor(diff/3600),mm=Math.floor(diff%3600/60),ss=diff%60;
+ var nb=$('nextBox');nb.textContent='';nb.append('⏭️ التالي: '+nx.a.name+' ');nb.appendChild(bdi(nx.a.time));nb.append((nx.tomorrow?' غداً':' اليوم')+' · بعد ');nb.appendChild(bdi(pad(hh)+':'+pad(mm)+':'+pad(ss)));
+ renderAgents(nx.a.id,n.hour*60+n.minute);
+}
+function renderAgents(nextId,curMins){
+ if(nextId==null){var n=berlinNow();curMins=n.hour*60+n.minute;nextId=nextAgent().a.id}
+ var box=$('agents');box.textContent='';var tl=$('timeline');tl.textContent='';
+ AGENTS.forEach(function(a){
+  var mine=state.signals.filter(function(s){var g=agentOf(s);return g&&g.id===a.id});
+  var isNext=a.id===nextId,done=a.mins<=curMins&&!isNext;
+  var status=isNext?'🟢 التالي':(done?'✔️ مرّ موعده اليوم':'⏳ قادم اليوم');
+  var b=el('button','agent'+(state.agent===a.id?' sel':'')+(isNext?' pulse':''));b.type='button';b.style.setProperty('--c',a.color);
+  b.setAttribute('aria-pressed',state.agent===a.id?'true':'false');
+  b.setAttribute('aria-label',a.name+'، الموعد '+a.time+'، '+status+'، '+mine.length+' إشارة. اضغط للتصفية');
+  var cnt=el('span','count',String(mine.length));b.appendChild(cnt);
+  var ic=el('span');ic.setAttribute('aria-hidden','true');ic.innerHTML=ICONS[a.icon];b.appendChild(ic);
+  b.appendChild(el('span','name',a.name));
+  var t=el('span','time');t.appendChild(bdi(a.time));b.appendChild(t);
+  var st=el('span','status');var d=el('span','dot '+(isNext?'next':done?'done':''));st.appendChild(d);st.append(status.replace(/^[✔️🟢⏳]\s*/,''));b.appendChild(st);
+  b.addEventListener('click',function(){selectAgent(state.agent===a.id?'':a.id)});
+  box.appendChild(b);
+  var step=el('div','step '+(isNext?'next':done?'done':''));step.style.setProperty('--c',a.color);
+  step.appendChild(el('div','pt',isNext?'▶':done?'✔':'•'));
+  var tt=el('div');tt.appendChild(bdi(a.time));step.appendChild(tt);step.appendChild(el('div',null,a.name.split(' ')[0]+' '+(a.name.split(' ')[1]||'')));
+  tl.appendChild(step);
+ });
+}
+function selectAgent(id){
+ state.agent=id;var d=$('agentDetail');
+ if(!id){d.className='detail';d.textContent=''}
+ else{var a=AGENTS.filter(function(x){return x.id===id})[0];
+  var mine=state.signals.filter(function(s){var g=agentOf(s);return g&&g.id===id});
+  var last=mine.length?fmtTime(mine[0].created_at):'لا إشارات بعد';
+  d.className='detail show';d.textContent='';
+  var h=el('h3',null,a.name+' · ');h.appendChild(bdi(a.time));h.append(' Europe/Berlin');d.appendChild(h);
+  d.appendChild(el('p',null,a.role));
+  d.appendChild(el('p','note','📡 إشاراته: '+mine.length+' · آخر إشارة: '+last+' · اضغطه مرة أخرى أو Muse لعرض الكل.'));
+ }
+ renderAgents();renderSignals();
+}
+function chips(boxId,values,current,key,labelFn){
+ var box=$(boxId);box.textContent='';
+ var all=el('button',null,'الكل');all.type='button';all.setAttribute('aria-pressed',current?'false':'true');
+ all.addEventListener('click',function(){state[key]='';renderAll()});box.appendChild(all);
+ values.forEach(function(v){var b=el('button',null,labelFn?labelFn(v):v);b.type='button';b.setAttribute('aria-pressed',current===v?'true':'false');
+  b.addEventListener('click',function(){state[key]=state[key]===v?'':v;renderAll()});box.appendChild(b)});
+}
+function confScore(s){var v=Number(s.confidence_score);return isFinite(v)?Math.max(0,Math.min(100,v)):null}
+function riskLevel(s){var v=Number(s.risk_score);if(isFinite(v))return v<40?1:v<70?2:3;
+ var t=String(s.risk||'');if(/منخفض/.test(t))return 1;if(/متوسط/.test(t))return 2;if(/عالي|مرتفع|مرفوض/.test(t))return 3;return 0}
+function filtered(){
+ var list=state.signals.filter(function(s){
+  var g=agentOf(s);
+  if(state.agent&&(!g||g.id!==state.agent))return false;
+  if(state.type&&String(s.type||'watch')!==state.type)return false;
+  if(state.coin&&String(s.coin||'')!==state.coin)return false;
+  if(state.q){var hay=(s.coin+' '+s.title+' '+s.summary+' '+s.agent).toLowerCase();if(hay.indexOf(state.q.toLowerCase())<0)return false}
+  return true});
+ if(state.sort==='conf')list.sort(function(a,b){return (confScore(b)||-1)-(confScore(a)||-1)});
+ else list.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+ return list;
+}
+function meter(label,right){var m=el('div','meter');var l=el('div','lab');l.appendChild(el('span',null,label));l.appendChild(el('span',null,right));m.appendChild(l);return m}
+function renderSignals(){
+ var list=filtered(),box=$('signals');box.textContent='';
+ $('countLine').textContent='عرض '+list.length+' من '+state.signals.length+' إشارة'+(state.agent?' · مفلترة حسب الوكيل':'');
+ if(!list.length){box.appendChild(el('p','note','لا إشارات مطابقة. جرّب مسح الفلاتر.'));return}
+ list.forEach(function(s){
+  var ty=TYPES[s.type]||['• '+(s.type||'watch'),'#aab6d3'],g=agentOf(s);
+  var card=el('article','signal');card.style.setProperty('--tc',ty[1]);
+  var head=el('div','signal-head');
+  var coin=el('span','coin');coin.appendChild(bdi(s.coin||'?'));head.appendChild(coin);
+  head.appendChild(el('span','badge type',ty[0]));
+  var when=el('span','badge');when.appendChild(bdi(fmtTime(s.created_at)));head.appendChild(when);
+  card.appendChild(head);
+  card.appendChild(el('h3',null,s.title||''));
+  var ag=el('p','note','الوكيل: ');var strong=el('strong',null,(g?g.name:(s.agent||'')));if(g)strong.style.color=g.color;ag.appendChild(strong);card.appendChild(ag);
+  if(s.halal_status)card.appendChild(el('span','badge',/مرفوض|محجوب/.test(s.halal_status)?'✕ '+s.halal_status:/مشتبه|مراجعة/.test(s.halal_status)?'⚠️ '+s.halal_status:'✓ '+s.halal_status));
+  if(s.owner_approval)card.appendChild(el('span','badge','⏸️ موافقة عبدالله: '+s.owner_approval));
+  if(s.muse_verdict)card.appendChild(el('span','badge','👑 Muse: '+s.muse_verdict));
+  var cs=confScore(s);
+  if(cs!=null){var m=meter('🎯 ثقة تقديرية','');m.firstChild.lastChild.appendChild(bdi(cs+'%'));
+   var bar=el('div','bar');bar.setAttribute('role','img');bar.setAttribute('aria-label','ثقة تقديرية '+cs+' بالمئة');
+   var fill=el('i');fill.style.width=cs+'%';bar.appendChild(fill);m.appendChild(bar);card.appendChild(m)}
+  else if(s.confidence)card.appendChild(el('p',null,'🎯 الثقة: '+s.confidence+' (غير رقمية)'));
+  var rl=riskLevel(s);
+  if(rl){var words=['','🟢 منخفضة','🟡 متوسطة','🔴 مرتفعة'];var rm=meter('⚠️ المخاطرة',words[rl]);
+   var blocks=el('div','blocks');blocks.setAttribute('role','img');blocks.setAttribute('aria-label','المخاطرة '+words[rl]);
+   for(var i=1;i<=3;i++)blocks.appendChild(el('i',i<=rl?'on'+rl:''));rm.appendChild(blocks);card.appendChild(rm)}
+  var pp=Number(s.progress_percent);
+  if(isFinite(pp)){pp=Math.max(0,Math.min(100,pp));var pm=meter('📈 الدخول ← هدف تقديري (غير مضمون)','');
+   pm.firstChild.lastChild.appendChild(bdi(pp+'%'));
+   var track=el('div','track');track.setAttribute('role','img');track.setAttribute('aria-label','التقدم نحو الهدف التقديري '+pp+' بالمئة');
+   var tf=el('i');tf.style.width=pp+'%';track.appendChild(tf);var mk=el('b');mk.style.insetInlineStart=pp+'%';track.appendChild(mk);pm.appendChild(track);
+   var labs=el('div','lab');labs.style.cssText='display:flex;justify-content:space-between;color:var(--muted);font-size:13px';
+   labs.appendChild(el('span',null,'الدخول: '+(s.entry||'—')));labs.appendChild(el('span',null,'الهدف: '+(s.target||'—')));pm.appendChild(labs);card.appendChild(pm)}
+  if(isFinite(Number(s.rsi))&&s.rsi!=null&&s.rsi!==''){var rsi=Number(s.rsi);
+   card.appendChild(el('span','badge',(rsi>=70?'🔴':rsi<=30?'🟢':'🟡')+' RSI '+rsi+(rsi>=70?' تشبع شرائي':rsi<=30?' تشبع بيعي':'')))}
+  var det=el('div');det.hidden=!state.expanded[s.id];
+  det.appendChild(el('p',null,s.summary||''));
+  var meta=el('dl','meta');
+  [['الثقة',s.confidence],['السعر المرجعي',s.price],['شرط الدخول',s.entry],['الهدف التقديري',s.target],['الإبطال',s.invalidation],['ملاحظة الدرجات',s.score_note]].forEach(function(pair){
+   if(pair[1]==null||pair[1]==='')return;var d=el('div');d.appendChild(el('dt',null,pair[0]));d.appendChild(el('dd',null,String(pair[1])));meta.appendChild(d)});
+  det.appendChild(meta);card.appendChild(det);
+  var btns=el('div','cardbtns');
+  var tog=el('button','ghost',det.hidden?'▼ التفاصيل':'▲ إخفاء');tog.type='button';tog.setAttribute('aria-expanded',det.hidden?'false':'true');
+  tog.setAttribute('aria-label','تفاصيل إشارة '+(s.coin||''));
+  tog.addEventListener('click',function(){state.expanded[s.id]=det.hidden;det.hidden=!det.hidden;tog.textContent=det.hidden?'▼ التفاصيل':'▲ إخفاء';tog.setAttribute('aria-expanded',det.hidden?'false':'true')});
+  btns.appendChild(tog);
+  var copy=el('button','ghost','📋 نسخ الملخص');copy.type='button';copy.setAttribute('aria-label','نسخ ملخص إشارة '+(s.coin||''));
+  copy.addEventListener('click',function(){
+   var txt=[(s.coin||'')+' — '+(s.title||''),'الوكيل: '+(s.agent||''),'النوع: '+ty[0],cs!=null?'ثقة تقديرية: '+cs+'%':'الثقة: '+(s.confidence||'—'),
+    s.entry?'الدخول: '+s.entry:'',s.target?'هدف تقديري غير مضمون: '+s.target:'',s.invalidation?'الإبطال: '+s.invalidation:'',
+    s.summary||'','تداول ورقي فقط — حلال سبوت — لا بيع قبل موافقة عبدالله'].filter(Boolean).join('\n');
+   function done(){copy.textContent='تم النسخ ✓';setTimeout(function(){copy.textContent='📋 نسخ الملخص'},2000)}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){});
+   else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
   });
-  updateNotifyStatus();
-  loadData();
-  setInterval(loadData, 60000);
+  btns.appendChild(copy);card.appendChild(btns);
+  box.appendChild(card);
+ });
+}
+function renderAll(){
+ var types=[],coins=[];
+ state.signals.forEach(function(s){var t=String(s.type||'watch');if(types.indexOf(t)<0)types.push(t);var c=String(s.coin||'');if(c&&coins.indexOf(c)<0)coins.push(c)});
+ chips('typeChips',types,state.type,'type',function(t){return (TYPES[t]||[t])[0]});
+ chips('coinChips',coins,state.coin,'coin',null);
+ renderAgents();renderSignals();
+}
+function critOnly(){try{return localStorage.getItem(CRIT)==='1'}catch(e){return false}}
+function notifyNew(list){
+ if(!list.length)return;
+ unread+=list.length;document.title='('+unread+') وكلاء العملات | إشعارات الفرص';
+ var b=$('newBanner');b.className='banner show';b.textContent='🔔 إشارات جديدة: '+list.map(function(s){return s.coin}).join('، ')+' — اضغط لإخفاء هذا الشريط.';
+ b.onclick=function(){b.className='banner';unread=0;document.title='وكلاء العملات | إشعارات الفرص'};
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ list.forEach(function(s){if(critOnly()&&(!s.type||s.type==='watch'))return;
+  try{new Notification(String(s.title||s.coin||'فرصة جديدة'),{body:String((s.agent?s.agent+': ':'')+(s.summary||'')),tag:String(s.id||'')})}catch(e){}});
+}
+function saveSeen(){try{localStorage.setItem(SEEN,JSON.stringify(Array.from(seen)))}catch(e){}}
+async function loadData(){
+ try{
+  var res=await fetch('data.json?v='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  var data=await res.json();
+  state.signals=Array.isArray(data.signals)?data.signals.slice():[];
+  state.signals.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+  if(data.updated_at){state.updatedAt=data.updated_at;
+   var ageH=(Date.now()-new Date(data.updated_at))/3600000;
+   $('updatedAt').textContent='🕐 آخر تحديث: '+fmtTime(data.updated_at)+' (Europe/Berlin)'+(ageH>=1?' · قبل '+Math.floor(ageH)+' ساعة':' · حديث');
+   var sb=$('staleBanner');
+   if(ageH>26){sb.className='banner stale show';sb.textContent='⚠️ البيانات قديمة (أكثر من يوم). قد يكون وكيل توقف — لا تعتمد عليها حتى يصل تحديث جديد.'}
+   else sb.className='banner stale';
+  }
+  if(!firstLoad)notifyNew(state.signals.filter(function(s){return s.id&&!seen.has(String(s.id))}));
+  state.signals.forEach(function(s){if(s.id)seen.add(String(s.id))});saveSeen();firstLoad=false;
+  renderAll();
+ }catch(err){
+  if(!state.signals.length)$('signals').innerHTML='<p class="note">تعذر تحميل الإشارات الآن؛ ستتم إعادة المحاولة تلقائياً كل 60 ثانية.</p>';
+ }
+}
+function updateNotifyStatus(){
+ var elx=$('notifyStatus'),honest='الإشعارات تعمل أثناء فتح الصفحة وسماح المتصفح بها؛ ليست إشعارات دفع عند إغلاقها.';
+ if(!('Notification' in window))elx.textContent='هذا المتصفح لا يدعم الإشعارات. '+honest;
+ else if(Notification.permission==='granted')elx.textContent='🔔 الإشعارات مفعلة للإشارات الجديدة بعد أول تحميل. '+honest;
+ else if(Notification.permission==='denied')elx.textContent='🔕 الإشعارات محظورة في إعدادات المتصفح لهذا الموقع. '+honest;
+ else elx.textContent=honest;
+}
+$('museIcon').innerHTML=ICONS.muse;
+$('notifyBtn').addEventListener('click',async function(){if('Notification' in window){try{await Notification.requestPermission()}catch(e){}}updateNotifyStatus()});
+var critBtn=$('critBtn');
+function paintCrit(){critBtn.setAttribute('aria-pressed',critOnly()?'true':'false')}
+critBtn.addEventListener('click',function(){try{localStorage.setItem(CRIT,critOnly()?'0':'1')}catch(e){}paintCrit()});paintCrit();
+$('museBtn').addEventListener('click',function(){state.agent='';state.type='';state.coin='';state.q='';$('search').value='';selectAgent('');renderAll()});
+$('clearBtn').addEventListener('click',function(){state.agent='';state.type='';state.coin='';state.q='';$('search').value='';selectAgent('');renderAll()});
+$('search').addEventListener('input',function(e){state.q=e.target.value.trim();renderSignals()});
+$('sort').addEventListener('change',function(e){state.sort=e.target.value;renderSignals()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)loadData()});
+updateNotifyStatus();tick();setInterval(tick,1000);loadData();setInterval(loadData,60000);
 })();
 </script>
 </body>
