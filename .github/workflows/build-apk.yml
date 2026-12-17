@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/build-apk.yml"
       - "twa-manifest.json"
 
 permissions:
@@ -67,9 +66,10 @@ jobs:
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v1.0.0
-          name: "وكلاء العملات — Android APK"
+          tag_name: apk-v1.1.0
+          name: "وكلاء العملات — Android APK v1.1.0"
           body: |
             تطبيق أندرويد قابل للتثبيت للوحة وكلاء العملات (محفظة اختبارية، لا مال حقيقي، ولا بيع قبل موافقة عبدالله).
-            حمّل ملف crypto-agents.apk وثبّته على أندرويد.
+            جديد في v1.1.0: أيقونة تطبيق جديدة كبيرة وواضحة (روبوت مع شمعة صاعدة ذهبية).
+            حمّل ملف crypto-agents.apk وثبّته على أندرويد. ملاحظة: مفتاح التوقيع جديد، فاحذف النسخة القديمة من التطبيق أولا إذا رفض أندرويد التحديث فوقها.
           files: crypto-agents.apk
