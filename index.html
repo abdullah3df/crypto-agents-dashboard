@@ -199,7 +199,7 @@ function normalize(s){return Object.assign({},s,{_mode:modeOf(s),_action:actionO
 function berlinMinutes(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return (+p.find(x=>x.type==='hour').value%24)*60+(+p.find(x=>x.type==='minute').value)}
 function nextAgent(){const now=berlinMinutes();let best=null;AGENTS.forEach(a=>{const t=a.time.split(':');let d=(+t[0])*60+(+t[1])-now;if(d<=0)d+=1440;if(!best||d<best.d)best={a:a,d:d}});return best}
 function fmtDate(v){const d=new Date(v);return isNaN(d)?'غير معروف':new Intl.DateTimeFormat('ar',{timeZone:'Europe/Berlin',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(d)}
-function canon(name){const n=String(name||'');const a=AGENTS.find(x=>n.indexOf(x.name)>=0||x.name.indexOf(n)>=0);return a?a.name:n}function agentColor(name){const a=AGENTS.find(x=>x.name===canon(name));return a?a.color:'#2ee6a8'}
+function canon(name){const n=String(name||'');const a=AGENTS.find(x=>n.indexOf(x.name)>=0||x.name.indexOf(n)>=0);return a?a.name:n} function agentColor(name){const a=AGENTS.find(x=>x.name===canon(name));return a?a.color:'#2ee6a8'}function agentColor(name){const a=AGENTS.find(x=>x.name===canon(name));return a?a.color:'#2ee6a8'}
 function nums(v){return (String(v||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n>0)}
 function ladder(s){
  const pts=[['وقف',nums(s._stop)[0]],['دخول',nums(s._entry)[0]],['الآن',nums(s.price)[0]],['هدف1',nums(s.take_profit_1)[0]],['هدف2',nums(s.take_profit_2)[0]]].filter(p=>p[1]);
