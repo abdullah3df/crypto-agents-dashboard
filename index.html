@@ -327,5 +327,119 @@ $('#museChar').innerHTML=charSVG('muse','#ffc94d');
 tick();setInterval(tick,1000);
 render();loadData();setInterval(loadData,60000);
 </script>
+<style>
+/* Nano Banana characters + radar + opportunity alerts + volume */
+.hero{--c:#ffc94d}
+.agent .char{width:112px;height:112px;margin-top:16px}
+.hero .char{aspect-ratio:1}
+.charwrap{position:relative;display:block;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#07131f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 14px 22px rgba(0,0,0,.45);animation:charFloat 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.charwrap img{width:100%;height:100%;object-fit:contain;display:block}
+.charwrap::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;animation:ringPulse 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.eye{position:absolute;top:41%;width:11%;height:11%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(160,245,255,.95),rgba(56,214,232,.35) 55%,transparent 72%);mix-blend-mode:screen;pointer-events:none;animation:eyeBlink 4.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.eye.e1{left:43.5%}.eye.e2{left:56.5%}
+.mouth{position:absolute;left:50%;top:49.5%;width:17%;height:6%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(160,245,255,.85),transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:mouthGlow 2.9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.agent:nth-child(2){--d:-1.1s}.agent:nth-child(3){--d:-2.2s}.agent:nth-child(4){--d:-.6s}.agent:nth-child(5){--d:-3s}
+@keyframes charFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-5px) rotate(.4deg)}}
+@keyframes eyeBlink{0%,90%,100%{opacity:.55}93%,96%{opacity:.06}}
+@keyframes mouthGlow{0%,100%{opacity:.25}50%{opacity:.75}}
+@keyframes ringPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 14px rgba(56,214,232,.06)}50%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 28px rgba(56,214,232,.18)}}
+.radar-card{display:flex;gap:16px;align-items:center;padding:14px 16px;margin-bottom:12px;border-color:rgba(46,230,168,.55)}
+.radar{position:relative;width:132px;height:132px;flex:0 0 132px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(46,230,168,.16),rgba(7,19,31,.95) 72%);border:1px solid rgba(46,230,168,.6);box-shadow:inset 0 0 30px rgba(46,230,168,.18),0 14px 24px rgba(0,0,0,.45)}
+.radar::before,.radar::after{content:"";position:absolute;background:rgba(46,230,168,.25)}
+.radar::before{left:50%;top:0;bottom:0;width:1px}.radar::after{top:50%;left:0;right:0;height:1px}
+.radar .ring{position:absolute;border:1px solid rgba(46,230,168,.4);border-radius:50%}
+.radar .r1{inset:17%}.radar .r2{inset:34%}
+.radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(46,230,168,.55),rgba(46,230,168,.12) 55deg,transparent 85deg);animation:radarSweep 5.5s linear infinite}
+@keyframes radarSweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;transform:translate(-50%,-50%);z-index:2;text-align:center;animation:blipPulse 2.6s ease-in-out infinite}
+.blip i{display:block;width:9px;height:9px;margin:0 auto;border-radius:50%;background:var(--bc,#ffc94d);box-shadow:0 0 10px var(--bc,#ffc94d)}
+.blip b{display:block;font-size:10px;line-height:1.2;color:#eafff6;text-shadow:0 1px 3px #000}
+@keyframes blipPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.radar-card h3{margin:0 0 4px;font-size:19px}.radar-card p{margin:4px 0;color:var(--muted);font-weight:700}
+.radar-note{font-size:12.5px}
+#oppBanner{display:none;padding:13px 15px;margin-bottom:12px;border-radius:16px;font-weight:900;background:linear-gradient(180deg,#0d4a34,#07301f);border:2px solid var(--mint);box-shadow:0 0 0 3px rgba(46,230,168,.25),var(--shadow)}
+#oppBanner.show{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#oppBanner .msg{flex:1;min-width:200px}
+.unread{display:inline-block;min-width:24px;padding:1px 7px;border-radius:999px;background:#ff5d73;color:#fff;font-weight:950;animation:blipPulse 1.8s ease-in-out infinite}
+.volume{margin-top:11px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.16));font-weight:800}
+.volume .bars{display:inline-flex;gap:3px;vertical-align:middle;margin-inline:8px;align-items:flex-end}
+.volume .bars i{width:7px;border-radius:3px;background:#24506b;display:block}
+.volume .bars i.on{background:var(--cyan);box-shadow:0 0 8px rgba(56,214,232,.7)}
+.volume small{display:block;color:var(--muted);font-weight:700}
+@media(max-width:640px){.agent .char{width:100px;height:100px}.radar{width:104px;height:104px;flex-basis:104px}.radar-card{gap:12px;padding:12px}.radar-card h3{font-size:16px}}
+@media(max-width:380px){.agent .char{width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){.charwrap,.charwrap::after,.eye,.mouth,.radar .sweep,.blip,.unread{animation:none!important}}
+</style>
+<script>
+(function(){
+'use strict';
+var CHAR={muse:['muse.webp','شخصية Muse القائد: تاج فوق الرأس ونجمة على الصدر والوجه واضح تماماً'],guardian:['halal.webp','مدقق الحلال والمخاطر: درع بعلامة صح بجانب الجسم والوجه واضح تماماً'],scout:['candles.webp','راصد الشموع: لوحة شموع بجانب الجسم والوجه واضح تماماً'],detective:['detective.webp','محقق العملة: عدسة مكبرة بجانب الجسم والوجه واضح تماماً'],reporter:['news.webp','محقق الأخبار: صحيفة وموجات إشارة بجانب الجسم والوجه واضح تماماً'],hunter:['hunter.webp','صياد الفرص: هدف بجانب الجسم والوجه واضح تماماً']};
+charSVG=function(kind){var c=CHAR[kind]||CHAR.muse;return '<span class="charwrap"><img src="assets/agents/'+c[0]+'" alt="'+c[1]+'" width="512" height="512" decoding="async"><i class="eye e1"></i><i class="eye e2"></i><i class="mouth"></i></span>'};
+document.getElementById('museChar').innerHTML=charSVG('muse');
+var origCard=signalCard;
+signalCard=function(s){
+ var lvl=String(s.volume_level||'').toLowerCase();
+ var map={low:['ضعيف',1],weak:['ضعيف',1],'ضعيف':['ضعيف',1],normal:['طبيعي',2],medium:['طبيعي',2],'طبيعي':['طبيعي',2],high:['قوي',3],strong:['قوي',3],'قوي':['قوي',3]};
+ var m=map[lvl];
+ var has=s.volume_24h!=null||s.volume_change_percent!=null||m;
+ var bars='<span class="bars" aria-hidden="true">'+[10,16,22].map(function(h,i){return '<i class="'+(m&&i<m[1]?'on':'')+'" style="height:'+h+'px"></i>'}).join('')+'</span>';
+ var html;
+ if(has){
+  html='<div class="volume">📊 الفوليوم: '+(m?m[0]:'متوفر')+bars
+   +(s.volume_24h!=null?'حجم 24 ساعة: '+esc(s.volume_24h)+' ':'')
+   +(s.volume_change_percent!=null?'تغير الفوليوم: '+esc(s.volume_change_percent)+'%':'')
+   +'<small>تأكيد الفوليوم مطلوب قبل أي دخول.</small></div>';
+ }else{
+  html='<div class="volume">📊 الفوليوم: غير متوفر في بيانات هذه الإشارة'+bars+'<small>لا دخول قبل تأكيد الفوليوم من الوكيل المسؤول.</small></div>';
+ }
+ return origCard(s).replace('<div class="details"',html+'<div class="details"');
+};
+var hero=document.querySelector('.hero');
+var radar=document.createElement('section');
+radar.className='card radar-card';radar.setAttribute('aria-label','رادار البحث عن فرصة');
+radar.innerHTML='<div class="radar" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="sweep"></i><span id="blips"></span></div>'
+ +'<div><h3>📡 رادار الفرص — البحث عن فرصة</h3><p id="radarText">جارٍ مسح إشارات الوكلاء…</p>'
+ +'<button type="button" class="btn" data-act="notify">🔔 تفعيل إشعارات الفرص</button> <span class="chip" id="notifState"></span>'
+ +'<p class="radar-note">إشعارات المتصفح تعمل أثناء فتح الصفحة فقط؛ لا توجد إشعارات دفع عند إغلاقها على GitHub Pages الثابتة. خيار «الحرجة فقط» في الإعدادات يبقى محفوظاً.</p></div>';
+hero.parentNode.insertBefore(radar,hero.nextSibling);
+var banner=document.createElement('div');banner.id='oppBanner';banner.setAttribute('role','alert');
+banner.innerHTML='<span class="msg" id="oppMsg"></span><button type="button" class="btn" data-act="tab" data-tab="signals">عرض الإشارات</button><button type="button" class="btn ghost" id="oppClose">✕</button>';
+var oldBanner=document.getElementById('banner');oldBanner.parentNode.insertBefore(banner,oldBanner.nextSibling);
+banner.querySelector('#oppClose').addEventListener('click',function(){banner.classList.remove('show')});
+var sigBtn=document.querySelector('.bottomnav [data-tab="signals"]');
+var badge=document.createElement('span');badge.className='unread';badge.hidden=true;badge.textContent='0';sigBtn.appendChild(document.createTextNode(' '));sigBtn.appendChild(badge);
+var unread=0,baseTitle=document.title;
+function setUnread(n){unread=n;badge.hidden=!n;badge.textContent=n;document.title=n?'🔔 ('+n+') '+baseTitle:baseTitle}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="signals"]'))setUnread(0)},true);
+function isOpp(s){return s.type==='opportunity'||s._action==='enter_paper'||isCritical(s)}
+var origNotify=notifyNew;
+notifyNew=function(list){
+ var fresh=list.filter(function(s){return !state.seen.has(s.id)});
+ var first=state.first;
+ origNotify(list);
+ if(first)return;
+ var opps=fresh.filter(function(s){return isOpp(s)&&(!state.critical||isCritical(s))});
+ if(!opps.length)return;
+ setUnread(unread+opps.length);
+ var s=opps[opps.length-1];
+ document.getElementById('oppMsg').textContent='🚨 فرصة جديدة: '+s.coin+' — '+(ACTION[s._action]||s._action)+' · الدخول: '+s._entry+' · الخروج: '+s._exit;
+ banner.classList.add('show');
+};
+function updateRadar(){
+ var list=(state.signals||[]).slice(0,6);
+ var colors={enter_paper:'#37e08b',hold_paper:'#38d6e8',wait:'#ffc94d',no_entry:'#ff5d73',exit_paper_after_approval:'#2ee6a8'};
+ document.getElementById('blips').innerHTML=list.map(function(s,i){
+  var seed=String(s.coin||i).split('').reduce(function(a,ch){return a+ch.charCodeAt(0)},0);
+  var ang=(seed*47)%360,rad=22+(seed%24);
+  var x=50+rad*Math.cos(ang*Math.PI/180),y=50+rad*Math.sin(ang*Math.PI/180);
+  return '<span class="blip" style="left:'+x+'%;top:'+y+'%;--bc:'+(colors[s._action]||'#ffc94d')+';animation-delay:-'+(i*.4)+'s"><i></i><b>'+esc(s.coin||'')+'</b></span>';
+ }).join('');
+ document.getElementById('radarText').textContent=list.length?('يرصد الآن إشارات data.json الحالية: '+list.map(function(s){return s.coin}).join('، ')+' — النقاط على الرادار تمثل هذه العملات فقط.'):'لا إشارات حالية في data.json — الرادار بانتظار تحديث الوكلاء، دون ادعاء اكتشافات وهمية.';
+ var ns=document.getElementById('notifState');
+ ns.textContent=('Notification' in window)?('الإشعارات: '+(Notification.permission==='granted'?'مفعلة ✅':Notification.permission==='denied'?'مرفوضة من المتصفح ⛔':'غير مفعلة بعد')):'المتصفح لا يدعم الإشعارات';
+}
+render();updateRadar();setInterval(updateRadar,5000);
+})();
+</script>
 </body>
 </html>
