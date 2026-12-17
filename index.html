@@ -250,7 +250,7 @@ function render(){
  else if(ageH>24){banner.className='banner show stale';banner.textContent='⚠️ البيانات قديمة: آخر تحديث '+fmtDate(state.data.updated_at)+' — انتظر تشغيل الوكلاء التالي قبل أي قرار.'}
  else{banner.className='banner';banner.textContent=''}
  $('#freshness').textContent='آخر تحديث: '+fmtDate(state.data.updated_at)+' (برلين) · المخطط '+(state.data.schema_version||'1.2')+' · تحديث تلقائي كل 60 ثانية من data.json.'+(ageH>24?' ⚠️ قديمة الآن.':'');
- $('#agents').innerHTML=AGENTS.map(a=>{const t=a.time.split(':');const done=now>=(+t[0])*60+(+t[1]);const isNext=nx.a.name===a.name;const count=state.signals.filter(s=>canon(s.agent)===a.name).length;const hh=state.data.agents_health&&state.data.agents_health[a.name];const health=hh?(typeof hh==='string'?hh:(hh.status==='ok'?'عمل بنجاح ✅':hh.status||'')):'';
+ $('#agents').innerHTML=AGENTS.map(a=>{const t=a.time.split(':');const done=now>=(+t[0])*60+(+t[1]);const mine=state.signals.filter(s=>canon(s.agent)===a.name).length;const isNext=nx.a.name===a.name;const count=state.signals.filter(s=>canon(s.agent)===a.name).length;const hh=state.data.agents_health&&state.data.agents_health[a.name];const health=hh?(typeof hh==='string'?hh:(hh.status==='ok'?'عمل بنجاح ✅':hh.status||'')):'';
   return '<button type="button" class="agent'+(state.agent===a.name?' sel':'')+'" style="--c:'+a.color+'" data-act="agent" data-agent="'+esc(a.name)+'" aria-pressed="'+(state.agent===a.name)+'"><span class="count">'+count+'</span><span class="char" style="display:block">'+charSVG(a.kind,a.color)+'</span><span class="name">'+esc(a.name)+'</span><span class="role">'+esc(a.role)+'</span><span class="meta"><span class="time">🕒 '+a.time+'</span><span class="chip"><span class="dot '+(isNext?'next':done?'done':'')+'"></span> '+esc(health||(isNext?'التالي':mine?('بآخر تحديث: '+mine+' إشارة'):done?'لا إشارة منه بآخر تحديث':'بانتظار الدور'))+'</span></span></button>'}).join('');
  const latest=state.signals.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
  $('#latest').innerHTML=latest?'<b>📡 أحدث إشارة: '+esc(latest.coin)+' — '+MODE[latest._mode]+'</b><span>'+esc(ACTION[latest._action]||'')+' · الدخول: '+esc(latest._entry)+' · الخروج: '+esc(latest._exit)+'</span><button type="button" class="btn" data-act="tab" data-tab="signals">عرض الإشارات</button>':'<b>لا إشارات بعد</b><span>ستظهر هنا عند تحديث الوكلاء لملف data.json.</span>';
@@ -905,7 +905,7 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=15').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv12'))return;sessionStorage.setItem('swv12','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=16').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv12'))return;sessionStorage.setItem('swv12','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
