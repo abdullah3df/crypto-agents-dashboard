@@ -906,7 +906,7 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=10').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv10'))return;sessionStorage.setItem('swv10','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=11').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv11'))return;sessionStorage.setItem('swv11','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
@@ -931,3 +931,28 @@ if(typeof render==='function')render();
 @media(max-width:767px){.lux-ind{grid-template-columns:1fr 1fr}.lux-ind .ind:last-child{grid-column:1/-1}.ind-top{font-size:14px}.ind-top b{font-size:17px}}
 @media(max-width:430px){.seg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+
+<style>
+.radar-card{height:288px;box-sizing:border-box;overflow:hidden;align-items:center;padding:20px;gap:16px}
+.radar{width:136px;height:136px;flex:0 0 136px}
+.radar-card>div:last-child{min-width:0;flex:1}
+.radar-note{display:none}
+.radar-card .btn{height:50px;min-height:50px}
+#radarText{line-height:1.6}
+@media(max-width:359px){.radar-card{padding:16px;gap:12px}.radar{width:124px;height:124px;flex-basis:124px}}
+</style>
+<script>
+(function(){
+function fixRadar(){
+var el=document.getElementById('radarText');
+if(!el)return;
+var coins={};
+try{(state.signals||[]).forEach(function(s){if(s.coin)coins[s.coin]=1;});}catch(e){}
+var n=Object.keys(coins).length;
+var t='يرصد الوكلاء الآن '+n+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.';
+if(el.textContent!==t)el.textContent=t;
+}
+fixRadar();
+setInterval(fixRadar,1000);
+})();
+</script>
