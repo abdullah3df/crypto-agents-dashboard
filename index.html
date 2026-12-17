@@ -435,8 +435,8 @@ function updateRadar(){
   return '<span class="blip" style="left:'+x+'%;top:'+y+'%;--bc:'+(colors[s._action]||'#ffc94d')+';animation-delay:-'+(i*.4)+'s"><i></i><b>'+esc(s.coin||'')+'</b></span>';
  }).join('');
  document.getElementById('radarText').textContent=list.length?('يرصد الوكلاء الآن '+list.length+' عملات من إشارات السوق الحالية. أسماء العملات ظاهرة على الرادار نفسه.'):'لا توجد إشارات حالياً.';
- var ns=document.getElementById('notifState'),cs=document.getElementById('notifyStatus');
- ns.textContent=('Notification' in window)?('الإشعارات: '+(Notification.permission==='granted'?'مفعلة ✅':Notification.permission==='denied'?'مرفوضة من المتصفح ⛔':'غير مفعلة بعد')):'المتصفح لا يدعم الإشعارات';if(cs)cs.textContent=ns.textContent;
+ var cs=document.getElementById('notifyStatus');
+ if(cs)cs.textContent=('Notification' in window)?('الإشعارات: '+(Notification.permission==='granted'?'مفعلة ✅':Notification.permission==='denied'?'محظورة ⛔':'غير مفعلة')):'الإشعارات غير مدعومة';
 }
 render();updateRadar();setInterval(updateRadar,5000);
 })();
@@ -793,7 +793,7 @@ var tg=ev.target.closest?ev.target.closest('[data-lux-toggle]'):null;
 if(!tg&&ev.target.closest){var face=ev.target.closest('.lux');if(face&&!ev.target.closest('button,input,a')){tg=face.parentElement.querySelector('[data-lux-toggle]');}}
 if(tg){var panel=document.getElementById(tg.getAttribute('aria-controls'));if(panel){var open=panel.hidden;panel.hidden=!open;tg.setAttribute('aria-expanded',open?'true':'false');tg.textContent=open?'إغلاق التفاصيل ▴':'اضغط للتفاصيل ▾';}}
 });
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=6').then(function(r){return r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;try{if(sessionStorage.getItem('swv6'))return;sessionStorage.setItem('swv6','1');}catch(e){}reloaded=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13').then(function(r){return r.update();}).catch(function(){});var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;try{if(sessionStorage.getItem('swv6'))return;sessionStorage.setItem('swv6','1');}catch(e){}reloaded=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
