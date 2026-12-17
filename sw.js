@@ -1,5 +1,5 @@
 // وكلاء العملات — service worker (offline basics)
-const CACHE = 'crypto-agents-v11';
+const CACHE = 'crypto-agents-v12';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
