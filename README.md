@@ -32,7 +32,7 @@
 
 ```json
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "updated_at": "2026-12-17T01:08:00+01:00",
   "agents_health": {
     "مدقق الحلال والمخاطر": {"last_run": "2026-12-17T07:34:00+01:00", "status": "ok"}
@@ -58,7 +58,7 @@
       "price": "$147.30",
       "entry": "شرط الدخول",
       "target": "الهدف التقديري غير المضمون",
-      "invalidation": "شرط الإبطال"
+      "invalidation": "شرط الإبطال", "trade_mode": "quick | investment | watch", "action": "enter_paper | wait | hold_paper | no_entry | exit_paper_after_approval", "entry_zone": "منطقة الدخول أو غير محدد بعد", "exit_zone": "منطقة الخروج/جني الربح أو غير محدد بعد", "stop_loss": "وقف الخسارة/الإبطال أو غير محدد بعد", "take_profit_1": "الهدف الأول أو غير محدد بعد", "take_profit_2": "الهدف الثاني أو غير محدد بعد", "current_condition": "السعر/الشرط الحالي"
     }
   ]
 }
@@ -78,3 +78,16 @@
 8. لا بيع وهمي قبل إخبار عبدالله وموافقته، وسجّل حالة الموافقة في `owner_approval` للعرض فقط.
 
 </div>
+
+
+## مخطط 1.2 — نوع الإشارة والقرار والدخول والخروج (إلزامي)
+
+- `schema_version` الحالي هو `"1.2"`، مع إبقاء الحقول القديمة (`entry` و`target` و`invalidation` وغيرها) للتوافق.
+- **كل إشارة مستقبلية يجب أن تتضمن:** `trade_mode` و`action` و`entry_zone` و`exit_zone` و`stop_loss`، إضافة إلى `take_profit_1` و`take_profit_2` و`current_condition` عند توفرها بصدق.
+- `trade_mode`: ‏`quick` = ⚡ مضاربة سريعة، ‏`investment` = ◆ استثمار مضاربي، ‏`watch` = 👁 مراقبة.
+- `action`: ‏`enter_paper` = دخول وهمي، ‏`wait` = انتظر التأكيد، ‏`hold_paper` = احتفاظ وهمي، ‏`no_entry` = ممنوع الدخول، ‏`exit_paper_after_approval` = خروج وهمي بعد موافقة عبدالله.
+- `entry_zone` منطقة الدخول، و`exit_zone` منطقة الخروج/جني الربح، و`stop_loss` وقف الخسارة/الإبطال، و`current_condition` السعر/الشرط الحالي.
+- إذا لم يتحدد أي مستوى بصدق، اكتب صراحة «غير محدد بعد» (أو «يحدد عند الدخول») — **لا تخترع أبداً مستويات دقيقة** أو أسعاراً أو أهدافاً غير مؤكدة.
+- **فيتو الحلال الصلب:** «مرفوضة» من مدقق الحلال أو محقق العملة تعني حجب الفرصة و`action: "no_entry"` مهما كانت الثقة.
+- **لا بيع وهمي قبل إخبار عبدالله وموافقته**؛ عند اقتراح الخروج استخدم `exit_paper_after_approval` وانتظر موافقته خارج اللوحة.
+- أيقونة التطبيق: `icon.svg` هي المصدر، وتُولَّد منها `icon-192.png` و`icon-512.png` و`apple-touch-icon.png` تلقائياً عبر GitHub Actions، مع `manifest.webmanifest` للشاشة الرئيسية.
