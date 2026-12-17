@@ -884,7 +884,7 @@ if(s.volume_change_percent!==undefined&&s.volume_change_percent!==null)vol.push(
 if(s.volume)vol.push('الفوليوم: '+txt(s.volume));
 var timeRaw=pick(s,['created_at','time','date']);
 var timeTxt=timeRaw?String(typeof fmtDate==='function'?fmtDate(timeRaw):timeRaw):'غير محدد';
-var rows=[['هدف 1',tp1],['هدف 2',tp2],['الدخول',entry],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])]];
+var prog=(isFinite(entryP)&&isFinite(target)&&isFinite(nowP)&&target>entryP)?Math.max(0,Math.min(100,((nowP-entryP)/(target-entryP))*100)):null;var progTxt=prog===null?'غير محدد':prog.toFixed(1)+'% (الصيغة: (الحالي - الدخول) ÷ (الهدف - الدخول) × 100)';var rows=[['التقدم نحو الهدف',progTxt],['هدف 1',tp1],['هدف 2',tp2],['الدخول',entry],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])]];
 var grid=rows.map(function(r){return '<div class="lux-row"><dt>'+E(r[0])+'</dt><dd>'+E(txt(r[1]))+'</dd></div>';}).join('');
 grid+='<div class="lux-row wide"><dt>المصادر</dt><dd>'+E(txt(s.sources))+'</dd></div>';
 var id=E(pick(s,['id'])||sym||'signal');
@@ -896,7 +896,7 @@ h+='<button type="button" class="lux-copy" data-lux-copy="'+E(official)+'" aria-
 h+='<div class="lux-mid"><span class="lux-coin'+(glyph.length===3?' len3':glyph.length>=4?' len4':'')+'" aria-hidden="true">'+E(glyph)+'</span><span class="lux-status'+statusCls+'"><span class="dot"></span>'+E(status)+'</span><div class="lux-decision"><small>القرار الآن</small><strong>'+E(decision)+'</strong></div></div>';
 h+='<div class="lux-path">'+path([stopP,entryP,nowP,target])+'</div>';
 h+='<div class="lux-prices"><div class="lux-price stop"><span>الوقف</span><b>'+E(money(stopP))+'</b></div><div class="lux-price entry"><span>الدخول</span><b>'+E(money(entryP))+'</b></div><div class="lux-price target"><span>الهدف</span><b>'+E(money(target))+'</b></div></div>';
-h+='<div class="lux-foot"><span class="lux-meter">الثقة '+(conf===null?'—':'<bdi dir="ltr">'+conf+'%</bdi>')+' • المخاطرة '+(risk===null?'—':'<bdi dir="ltr">'+risk+'%</bdi>')+'</span><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">⌄ اضغط للتفاصيل</button></div>';
+function ind(label,val,color){var pctTxt=val===null?'غير محدد':'<bdi dir="ltr">'+val+'%</bdi>';var w=val===null?0:val;return '<div class="ind"><div class="ind-top"><span>'+label+'</span><b style="color:'+color+'">'+pctTxt+'</b></div><div class="ind-bar"><i style="width:'+w+'%;background:'+color+'"></i></div></div>';}var confColor=conf!==null&&conf>=70?'#27d19a':'#e5b85b';var riskColor=risk===null?'#7d93ab':(risk<=35?'#27d19a':(risk<=65?'#f0a93b':'#f06464'));var progVal=prog===null?null:Math.round(prog*10)/10;h+='<div class="lux-ind">'+ind('الثقة',conf,confColor)+ind('المخاطرة',risk,riskColor)+ind('التقدم نحو الهدف',progVal,'#56c2f6')+'</div>';h+='<div class="lux-foot"><button type="button" class="lux-details-btn" data-lux-toggle aria-expanded="false" aria-controls="det-'+id+'">⌄ اضغط للتفاصيل</button></div>';
 h+='</section>';
 h+='<section class="lux-details" id="det-'+id+'" hidden>';
 h+='<div class="official"><input type="text" readonly dir="ltr" value="'+E(official)+'" aria-label="الاسم الرسمي القابل للنسخ"><button type="button" data-lux-copy="'+E(official)+'">نسخ الاسم</button></div>';
@@ -906,9 +906,21 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=8').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv8'))return;sessionStorage.setItem('swv8','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=9').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv9'))return;sessionStorage.setItem('swv9','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
 
 <style>.lux{aspect-ratio:auto;height:auto;min-height:0;justify-content:flex-start;gap:8px;padding:16px}.lux-foot{flex-wrap:wrap}.lux-details-btn{min-height:44px}</style>
+
+<style>
+.lux-coin{width:68px;height:50px;border-radius:12px;border:3px solid #d9a93f;background:linear-gradient(160deg,#10243e,#081526);box-shadow:0 0 0 2px #8f6b24,inset 0 0 0 2px rgba(242,193,78,.45),0 6px 14px rgba(0,0,0,.4);font-size:28px}
+.lux-coin.len3{font-size:17px}.lux-coin.len4{font-size:15px}
+.lux-ind{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:8px}
+.ind-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:14px;color:#cfe0ef}
+.ind-top b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ind-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:5px}
+.ind-bar i{display:block;height:100%;border-radius:4px}
+.lux-foot{border-top:0;padding-top:0;justify-content:flex-end}
+@media(max-width:359px){.lux-coin{width:60px;height:44px;font-size:24px}.lux-ind{gap:8px}.ind-top{font-size:12px}.ind-top b{font-size:15px}}
+</style>
