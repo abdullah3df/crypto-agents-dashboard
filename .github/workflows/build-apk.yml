@@ -48,7 +48,7 @@ jobs:
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: android
           BUBBLEWRAP_KEY_PASSWORD: android
-        run: bubblewrap build --skipPwaValidation
+        run: echo "y" | bubblewrap build --skipPwaValidation
 
       - name: Verify APK
         run: |
