@@ -1,0 +1,39 @@
+{
+  "packageId": "io.github.abdullah3df.twa",
+  "host": "abdullah3df.github.io",
+  "name": "وكلاء العملات",
+  "launcherName": "وكلاء العملات",
+  "display": "standalone",
+  "themeColor": "#07131f",
+  "navigationColor": "#07131f",
+  "navigationColorDark": "#07131f",
+  "navigationDividerColor": "#07131f",
+  "navigationDividerColorDark": "#07131f",
+  "backgroundColor": "#07131f",
+  "enableNotifications": true,
+  "startUrl": "/crypto-agents-dashboard/",
+  "iconUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/icon-512.png",
+  "maskableIconUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://abdullah3df.github.io/crypto-agents-dashboard/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": []
+}
