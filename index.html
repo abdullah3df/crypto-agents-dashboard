@@ -164,7 +164,7 @@ function tick(){
  $('clock').textContent=pad(n.hour)+':'+pad(n.minute)+':'+pad(n.second);
  var nx=nextAgent(),curSec=n.hour*3600+n.minute*60+n.second,target=nx.a.mins*60+(nx.tomorrow?86400:0),diff=Math.max(0,target-curSec);
  var hh=Math.floor(diff/3600),mm=Math.floor(diff%3600/60),ss=diff%60;
- var nb=$('nextBox');nb.textContent='';nb.append('⏭️ التالي: '+nx.a.name+' ');nb.appendChild(bdi(nx.a.time));nb.append((nx.tomorrow?' غداً':' اليوم')+' · بعد ');nb.appendChild(bdi(pad(hh)+':'+pad(mm)+':'+pad(ss)));
+ var nb=$('nextBox');nb.textContent='';nb.append('⏭️ التالي: '+nx.a.name+'\u00A0');nb.appendChild(bdi(nx.a.time));nb.append('\u00A0'+(nx.tomorrow?'غداً':'اليوم')+' · بعد\u00A0');nb.appendChild(bdi(pad(hh)+':'+pad(mm)+':'+pad(ss)));
 if(tick._m!==n.hour*60+n.minute){tick._m=n.hour*60+n.minute;renderAgents(nx.a.id,tick._m)}
 }
 function renderAgents(nextId,curMins){
@@ -236,11 +236,11 @@ function renderSignals(){
   var head=el('div','signal-head');
   var coin=el('span','coin');coin.appendChild(bdi(s.coin||'?'));head.appendChild(coin);
   head.appendChild(el('span','badge type',ty[0]));
-  var when=el('span','badge');when.appendChild(bdi(fmtTime(s.created_at)));head.appendChild(when);
+  head.appendChild(el('span','badge',fmtTime(s.created_at)));
   card.appendChild(head);
   card.appendChild(el('h3',null,s.title||''));
   var ag=el('p','note','الوكيل: ');var strong=el('strong',null,(g?g.name:(s.agent||'')));if(g)strong.style.color=g.color;ag.appendChild(strong);card.appendChild(ag);
-  if(s.halal_status)card.appendChild(el('span','badge',/مرفوض|محجوب/.test(s.halal_status)?'✕ '+s.halal_status:/مشتبه|مراجعة/.test(s.halal_status)?'⚠️ '+s.halal_status:'✓ '+s.halal_status));
+  if(s.halal_status)card.appendChild(el('span','badge',/مرفوض|محجوب/.test(s.halal_status)?'✕ '+s.halal_status:/مشتبه|مراجعة|تحقق|يلزم|غير مؤكد/.test(s.halal_status)?'⚠️ '+s.halal_status:'✓ '+s.halal_status));
   if(s.owner_approval)card.appendChild(el('span','badge','⏸️ موافقة عبدالله: '+s.owner_approval));
   if(s.muse_verdict)card.appendChild(el('span','badge','👑 Muse: '+s.muse_verdict));
   var cs=confScore(s);
