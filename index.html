@@ -199,7 +199,7 @@ function normalize(s){return Object.assign({},s,{_mode:modeOf(s),_action:actionO
 function berlinMinutes(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return (+p.find(x=>x.type==='hour').value%24)*60+(+p.find(x=>x.type==='minute').value)}
 function nextAgent(){const now=berlinMinutes();let best=null;AGENTS.forEach(a=>{const t=a.time.split(':');let d=(+t[0])*60+(+t[1])-now;if(d<=0)d+=1440;if(!best||d<best.d)best={a:a,d:d}});return best}
 function fmtDate(v){const d=new Date(v);return isNaN(d)?'غير معروف':new Intl.DateTimeFormat('ar',{timeZone:'Europe/Berlin',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(d)}
-function agentColor(name){const a=AGENTS.find(x=>x.name===name);return a?a.color:'#2ee6a8'}
+function canon(name){const n=String(name||'');const a=AGENTS.find(x=>n.indexOf(x.name)>=0||x.name.indexOf(n)>=0);return a?a.name:n}function agentColor(name){const a=AGENTS.find(x=>x.name===canon(name));return a?a.color:'#2ee6a8'}
 function nums(v){return (String(v||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n>0)}
 function ladder(s){
  const pts=[['وقف',nums(s._stop)[0]],['دخول',nums(s._entry)[0]],['الآن',nums(s.price)[0]],['هدف1',nums(s.take_profit_1)[0]],['هدف2',nums(s.take_profit_2)[0]]].filter(p=>p[1]);
@@ -210,7 +210,7 @@ function ladder(s){
 function filtered(){
  const list=state.signals.filter(s=>{
   if(state.mode!=='all'&&s._mode!==state.mode)return false;
-  if(state.agent&&s.agent!==state.agent)return false;
+  if(state.agent&&canon(s.agent)!==state.agent)return false;
   if(state.coin!=='all'&&s.coin!==state.coin)return false;
   if(state.type!=='all'&&s.type!==state.type)return false;
   if(state.q&&(s.coin+' '+s.agent+' '+s.title+' '+s.summary+' '+s._cond+' '+s._halal).toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
@@ -250,7 +250,7 @@ function render(){
  else if(ageH>24){banner.className='banner show stale';banner.textContent='⚠️ البيانات قديمة: آخر تحديث '+fmtDate(state.data.updated_at)+' — انتظر تشغيل الوكلاء التالي قبل أي قرار.'}
  else{banner.className='banner';banner.textContent=''}
  $('#freshness').textContent='آخر تحديث: '+fmtDate(state.data.updated_at)+' (برلين) · المخطط '+(state.data.schema_version||'1.2')+' · تحديث تلقائي كل 60 ثانية من data.json.'+(ageH>24?' ⚠️ قديمة الآن.':'');
- $('#agents').innerHTML=AGENTS.map(a=>{const t=a.time.split(':');const done=now>=(+t[0])*60+(+t[1]);const isNext=nx.a.name===a.name;const count=state.signals.filter(s=>s.agent===a.name).length;const health=state.data.agents_health&&state.data.agents_health[a.name];
+ $('#agents').innerHTML=AGENTS.map(a=>{const t=a.time.split(':');const done=now>=(+t[0])*60+(+t[1]);const isNext=nx.a.name===a.name;const count=state.signals.filter(s=>canon(s.agent)===a.name).length;const hh=state.data.agents_health&&state.data.agents_health[a.name];const health=hh?(typeof hh==='string'?hh:(hh.status==='ok'?'عمل بنجاح ✅':hh.status||'')):'';
   return '<button type="button" class="agent'+(state.agent===a.name?' sel':'')+'" style="--c:'+a.color+'" data-act="agent" data-agent="'+esc(a.name)+'" aria-pressed="'+(state.agent===a.name)+'"><span class="count">'+count+'</span><span class="char" style="display:block">'+charSVG(a.kind,a.color)+'</span><span class="name">'+esc(a.name)+'</span><span class="role">'+esc(a.role)+'</span><span class="meta"><span class="time">🕒 '+a.time+'</span><span class="chip"><span class="dot '+(isNext?'next':done?'done':'')+'"></span> '+esc(health||(isNext?'التالي':done?'عمل اليوم':'بانتظار الدور'))+'</span></span></button>'}).join('');
  const latest=state.signals.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
  $('#latest').innerHTML=latest?'<b>📡 أحدث إشارة: '+esc(latest.coin)+' — '+MODE[latest._mode]+'</b><span>'+esc(ACTION[latest._action]||'')+' · الدخول: '+esc(latest._entry)+' · الخروج: '+esc(latest._exit)+'</span><button type="button" class="btn" data-act="tab" data-tab="signals">عرض الإشارات</button>':'<b>لا إشارات بعد</b><span>ستظهر هنا عند تحديث الوكلاء لملف data.json.</span>';
