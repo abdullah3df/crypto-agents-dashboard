@@ -165,7 +165,7 @@ function tick(){
  var nx=nextAgent(),curSec=n.hour*3600+n.minute*60+n.second,target=nx.a.mins*60+(nx.tomorrow?86400:0),diff=Math.max(0,target-curSec);
  var hh=Math.floor(diff/3600),mm=Math.floor(diff%3600/60),ss=diff%60;
  var nb=$('nextBox');nb.textContent='';nb.append('⏭️ التالي: '+nx.a.name+' ');nb.appendChild(bdi(nx.a.time));nb.append((nx.tomorrow?' غداً':' اليوم')+' · بعد ');nb.appendChild(bdi(pad(hh)+':'+pad(mm)+':'+pad(ss)));
- renderAgents(nx.a.id,n.hour*60+n.minute);
+if(tick._m!==n.hour*60+n.minute){tick._m=n.hour*60+n.minute;renderAgents(nx.a.id,tick._m)}
 }
 function renderAgents(nextId,curMins){
  if(nextId==null){var n=berlinNow();curMins=n.hour*60+n.minute;nextId=nextAgent().a.id}
@@ -210,8 +210,8 @@ function chips(boxId,values,current,key,labelFn){
  values.forEach(function(v){var b=el('button',null,labelFn?labelFn(v):v);b.type='button';b.setAttribute('aria-pressed',current===v?'true':'false');
   b.addEventListener('click',function(){state[key]=state[key]===v?'':v;renderAll()});box.appendChild(b)});
 }
-function confScore(s){var v=Number(s.confidence_score);return isFinite(v)?Math.max(0,Math.min(100,v)):null}
-function riskLevel(s){var v=Number(s.risk_score);if(isFinite(v))return v<40?1:v<70?2:3;
+function confScore(s){if(s.confidence_score==null||s.confidence_score==='')return null;var v=Number(s.confidence_score);return isFinite(v)?Math.max(0,Math.min(100,v)):null}
+function riskLevel(s){if(s.risk_score!=null&&s.risk_score!==''){var v=Number(s.risk_score);if(isFinite(v))return v<40?1:v<70?2:3;}
  var t=String(s.risk||'');if(/منخفض/.test(t))return 1;if(/متوسط/.test(t))return 2;if(/عالي|مرتفع|مرفوض/.test(t))return 3;return 0}
 function filtered(){
  var list=state.signals.filter(function(s){
@@ -252,7 +252,7 @@ function renderSignals(){
   if(rl){var words=['','🟢 منخفضة','🟡 متوسطة','🔴 مرتفعة'];var rm=meter('⚠️ المخاطرة',words[rl]);
    var blocks=el('div','blocks');blocks.setAttribute('role','img');blocks.setAttribute('aria-label','المخاطرة '+words[rl]);
    for(var i=1;i<=3;i++)blocks.appendChild(el('i',i<=rl?'on'+rl:''));rm.appendChild(blocks);card.appendChild(rm)}
-  var pp=Number(s.progress_percent);
+  var pp=(s.progress_percent==null||s.progress_percent==='')?NaN:Number(s.progress_percent);
   if(isFinite(pp)){pp=Math.max(0,Math.min(100,pp));var pm=meter('📈 الدخول ← هدف تقديري (غير مضمون)','');
    pm.firstChild.lastChild.appendChild(bdi(pp+'%'));
    var track=el('div','track');track.setAttribute('role','img');track.setAttribute('aria-label','التقدم نحو الهدف التقديري '+pp+' بالمئة');
