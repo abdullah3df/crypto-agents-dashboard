@@ -755,8 +755,8 @@ var tp1=pick(s,['take_profit_1','tp1','target']);
 var tp2=pick(s,['take_profit_2','tp2']);
 var now=pick(s,['price_now','current_price','price']);
 var target=isFinite(num(tp1))?num(tp1):num(exit);
-var conf=pct(pick(s,['_conf','confidence_score']));
-var risk=pct(pick(s,['_risk','risk_score']));
+var conf=(s.confidence_score===null||s.confidence_score===undefined)?null:pct(s.confidence_score);
+var risk=(s.risk_score===null||s.risk_score===undefined)?null:pct(s.risk_score);
 var modeKey=String(pick(s,['_mode','mode'])||'');
 var mode=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
 var vol=[];
@@ -873,9 +873,9 @@ var stop=pick(s,['_stop','stop_loss','stop']);
 var tp1=pick(s,['take_profit_1','tp1','target']);
 var tp2=pick(s,['take_profit_2','tp2']);
 var now=pick(s,['price_now','current_price','price']);
-function priceOf(v){var t=String(v==null?'':v);var m=t.match(/\$\s*([0-9][0-9,]*(\.[0-9]+)?)/)||t.match(/([0-9]+(\.[0-9]+)?)\s*\$/);return m?parseFloat(m[1].replace(/,/g,'')):NaN;}var entryP=priceOf(entry);var stopP=priceOf(stop);var nowP=priceOf(now);var target=isFinite(priceOf(tp2))?priceOf(tp2):priceOf(tp1);
-var conf=pct(pick(s,['_conf','confidence_score']));
-var risk=pct(pick(s,['_risk','risk_score']));
+function priceOf(v){var t=String(v==null?'':v);var m=t.match(/\$\s*([0-9][0-9,]*(\.[0-9]+)?)/)||t.match(/([0-9]+(\.[0-9]+)?)\s*\$/);return m?parseFloat(m[1].replace(/,/g,'')):NaN;}var entryP=/^\s*(\$|[0-9]+(\.[0-9]+)?\s*\$)/.test(String(entry==null?'':entry))?priceOf(entry):NaN;var stopP=priceOf(stop);var nowP=priceOf(now);var target=isFinite(priceOf(tp2))?priceOf(tp2):priceOf(tp1);
+var conf=(s.confidence_score===null||s.confidence_score===undefined)?null:pct(s.confidence_score);
+var risk=(s.risk_score===null||s.risk_score===undefined)?null:pct(s.risk_score);
 var modeKey=String(pick(s,['_mode','mode'])||'');
 var mode=(typeof MODE!=='undefined'&&MODE[modeKey])?MODE[modeKey]:modeKey;
 var vol=[];
@@ -884,7 +884,7 @@ if(s.volume_change_percent!==undefined&&s.volume_change_percent!==null)vol.push(
 if(s.volume)vol.push('الفوليوم: '+txt(s.volume));
 var timeRaw=pick(s,['created_at','time','date']);
 var timeTxt=timeRaw?String(typeof fmtDate==='function'?fmtDate(timeRaw):timeRaw):'غير محدد';
-var prog=(isFinite(entryP)&&isFinite(target)&&isFinite(nowP)&&target>entryP)?Math.max(0,Math.min(100,((nowP-entryP)/(target-entryP))*100)):null;var progTxt=prog===null?'غير محدد':prog.toFixed(1)+'% (الصيغة: (الحالي - الدخول) ÷ (الهدف - الدخول) × 100)';var rows=[['التقدم نحو الهدف',progTxt],['هدف 1',tp1],['هدف 2',tp2],['الدخول',entry],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])]];
+var prog=(isOpen&&isFinite(entryP)&&isFinite(target)&&isFinite(nowP)&&target>entryP&&nowP!==entryP)?Math.max(0,Math.min(100,((nowP-entryP)/(target-entryP))*100)):null;var progTxt=prog===null?'غير محدد':prog.toFixed(1)+'% (الصيغة: (الحالي - الدخول) ÷ (الهدف - الدخول) × 100)';var rows=[['التقدم نحو الهدف',progTxt],['هدف 1',tp1],['هدف 2',tp2],['الدخول',entry],['الخروج',exit],['الوقف',stop],['نوع الصفقة',mode],['الحلال',pick(s,['_halal','halal_status','halal'])],['الفوليوم',vol.join('، ')],['الوكيل',pick(s,['agent_name','agent','agent_id'])],['الوقت',timeTxt],['السعر الحالي',isFinite(num(now))?money(num(now)):now],['السوق',pick(s,['market','exchange'])],['حالة المخاطرة',s.risk_status],['حكم Muse',s.muse_verdict],['ملاحظة النقاط',s.score_note],['التقدم',s.progress_percent!==undefined&&s.progress_percent!==null?s.progress_percent+'%':''],['العنوان',s.title],['الوصف',pick(s,['summary','description','thesis','reason'])]];
 var grid=rows.map(function(r){return '<div class="lux-row"><dt>'+E(r[0])+'</dt><dd>'+E(txt(r[1]))+'</dd></div>';}).join('');
 grid+='<div class="lux-row wide"><dt>المصادر</dt><dd>'+E(txt(s.sources))+'</dd></div>';
 var id=E(pick(s,['id'])||sym||'signal');
@@ -906,7 +906,7 @@ h+='</section></article>';
 return h;
 }
 signalCard=function(s){try{return card(s);}catch(e){return card({coin:(s&&s.coin)||''});}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=9').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv9'))return;sessionStorage.setItem('swv9','1');}catch(e){}done=true;location.reload();});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=10').then(function(r){return r.update();}).catch(function(){});var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;try{if(sessionStorage.getItem('swv10'))return;sessionStorage.setItem('swv10','1');}catch(e){}done=true;location.reload();});}
 if(typeof render==='function')render();
 })();
 </script>
@@ -923,4 +923,11 @@ if(typeof render==='function')render();
 .ind-bar i{display:block;height:100%;border-radius:4px}
 .lux-foot{border-top:0;padding-top:0;justify-content:flex-end}
 @media(max-width:359px){.lux-coin{width:60px;height:44px;font-size:24px}.lux-ind{gap:8px}.ind-top{font-size:12px}.ind-top b{font-size:15px}}
+</style>
+
+<style>
+.lux-sub{color:#c3d5e6}.lux-decision small{color:#c3d5e6}.ind-top{color:#dce9f5}
+.topbar button,.icon-btn{min-width:44px;min-height:44px}
+@media(max-width:767px){.lux-ind{grid-template-columns:1fr 1fr}.lux-ind .ind:last-child{grid-column:1/-1}.ind-top{font-size:14px}.ind-top b{font-size:17px}}
+@media(max-width:430px){.seg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
