@@ -1,6 +1,6 @@
 // وكلاء العملات — service worker (offline basics)
-const CACHE = 'crypto-agents-v19';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './apple-touch-icon.png', './css/tokens.css', './css/app.css', './css/bottom-nav.css', './css/news-page.css', './css/recommendation-card.css', './js/app.js', './js/news.js'];
+const CACHE = 'crypto-agents-v20';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './apple-touch-icon.png', './css/tokens.css', './css/app.css', './css/bottom-nav.css', './css/news-page.css', './css/recommendation-card.css', './css/market.css', './js/app.js', './js/news.js', './js/market.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

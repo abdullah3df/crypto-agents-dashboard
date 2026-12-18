@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/bottom-nav.css">
 <link rel="stylesheet" href="css/news-page.css">
 <link rel="stylesheet" href="css/recommendation-card.css">
+<link rel="stylesheet" href="css/market.css">
 </head>
 <body><div class="lockscreen" id="lockScreen" role="dialog" aria-modal="true" aria-label="شاشة قفل النظام"><form class="lockcard" id="lockForm"><img src="icon-192.png" alt=""><h1>🔒 وكلاء العملات والأسهم</h1><p>النظام مقفل — أدخل كلمة المرور للمتابعة</p><label for="lockPassword">كلمة المرور</label><input id="lockPassword" type="password" autocomplete="current-password" required><button class="lockbtn" id="lockButton" type="submit">فتح النظام</button><div class="lockerr" id="lockError" role="alert" aria-live="polite"></div></form></div>
 <div class="wrap">
@@ -29,6 +30,23 @@
 <div id="banner" class="banner" role="status"></div>
 <main>
 <section id="view-agents" aria-label="الوكلاء">
+<section class="card market-card" id="marketCard" aria-label="نظرة عامة على السوق">
+<h3 class="mk-title">🌍 نظرة عامة على السوق</h3>
+<div class="mk-state" id="marketState">جارٍ تحميل بيانات السوق…</div>
+<div class="mk-body" id="marketBody" hidden>
+<div class="mk-item mk-fng">
+<span class="mk-label">مؤشر الخوف والطمع</span>
+<span class="mk-fng-line"><span class="mk-fng-value ltr-num" id="fngValue">—</span><span class="mk-fng-class" id="fngClass">—</span></span>
+<span class="mk-gauge"><span class="mk-gauge-dot" id="fngDot"></span></span>
+</div>
+<div class="mk-grid">
+<div class="mk-item"><span class="mk-label">القيمة السوقية لسوق العملات الرقمية</span><span class="mk-value ltr-num" id="mcapTotal">—</span></div>
+<div class="mk-item"><span class="mk-label">القيمة السوقية للبيتكوين</span><span class="mk-value ltr-num" id="mcapBtc">—</span><span class="mk-sub">الهيمنة <span class="ltr-num" id="btcDom">—</span></span></div>
+<div class="mk-item mk-wide"><span class="mk-label">القيمة السوقية للعملات البديلة</span><span class="mk-value ltr-num" id="mcapAlt">—</span></div>
+</div>
+<div class="mk-bar" id="marketBar" hidden></div>
+</div>
+</section>
 <div class="agents" id="agents"></div>
 <div class="card latest" id="latest"></div>
 <section class="ticker" id="newsTicker" aria-label="شريط أخبار متحرك: آخر إشارات الوكلاء"><div class="ticker-label">📰 آخر الإشارات</div><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><span class="ticker-empty">بانتظار أول إشارة من الوكلاء…</span></div></div></section><p class="rules-strip">🛡️ حلال سبوت وأسهم عالمية وأمريكية سائلة مفحوصة شرعيا · بلا رافعة أو فوائد أو عقود · تداول اختباري · ليست نصيحة استثمارية</p>
@@ -90,5 +108,6 @@
 
 <script src="js/app.js"></script>
 <script src="js/news.js"></script>
+<script src="js/market.js"></script>
 </body>
 </html>
