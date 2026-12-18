@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2",
-  "updated_at": "2026-12-18T16:00:00+01:00",
-  "signals": [
+  "updated_at": "2026-12-18T18:52:00+01:00",
+  "signals": [     {       "id": "2026-12-18-1841-market-daily-update-watch",       "type": "watch",       "agent": "صياد الفرص",       "coin": "MARKET",       "official_name": "Daily Market Update (MARKET)",       "created_at": "2026-12-18T18:52:00+01:00",       "title": "Daily Market Update (MARKET): تحديث اليوم",       "summary": "تحديث اليوم 2026-12-18 (تشغيل 18:41): فرص مؤهلة 0. مرشح المضاربة اليومي: لا إعداد اليوم — NEAR أغلق 1h داعماً بحجم 2.67x لكن حجم 15m عنده 0.74x تحت المتوسط، وSOL حجم 1h ‏1.46x دون بوابة 1.5x. المسح الواسع: كل الرائجة رُفضت عند بوابة الحلال (لا توثيق بمصدرين) وPONS ميم مرفوض. الفيتوات قائمة: VIRTUAL حلال، FET تقرير حادث منتظر، TAO استقرار حتى 2026-12-19 23:40 CET. TAO الاختبارية $164.05 (+11.4% عن دخول 147.30) بلا بيع وبلا تغيير جوهري.",       "confidence": "غير محددة — تحديث يومي للمراقبة فقط، لا إعداد اليوم",       "confidence_score": null,       "risk_score": null,       "halal_status": "غير محدد",       "score_note": "الدرجات الرقمية غير محددة. تحديث يومي 2026-12-18 18:52 Europe/Berlin.",       "price": "غير محدد",       "entry": "لا دخول — مراقبة فقط",       "target": "غير محدد",       "invalidation": "غير محدد — إشارة مراقبة يومية",       "trade_mode": "watch",       "action": "تحديث اليوم",       "entry_zone": null,       "exit_zone": null,       "stop_loss": null,       "take_profit_1": null,       "take_profit_2": null,       "current_condition": "لا إعداد اليوم — ارتداد 1h داخلي بلا إغلاق يومي مؤكد، والفيتوات قائمة."     },
     {
       "id": "2026-12-18-market-daily-update-watch",
       "type": "watch",
