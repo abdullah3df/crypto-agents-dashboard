@@ -197,7 +197,7 @@ var radar=document.createElement('section');
 radar.className='card radar-card';radar.setAttribute('aria-label','رادار البحث عن فرصة');
 radar.innerHTML='<h3>📡 رادار الفرص — البحث عن فرصة</h3><div class="radar" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><div class="sweep"></div><div id="blips"></div></div>'
  +'<div class="radar-body"><p id="radarText">جارٍ مسح إشارات الوكلاء…</p><span class="chip" id="notifyStatus">الإشعارات غير مفعلة</span></div>'
- +'<button type="button" class="btn" data-act="notify">🔔 تفعيل إشعارات الفرص</button>';
+ +'<button type="button" class="btn" data-act="notify"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg> تفعيل إشعارات الفرص</button>';
  
 if(hero){hero.parentNode.insertBefore(radar,hero.nextSibling)}else{var _ag=document.getElementById('agents');if(_ag)_ag.parentNode.insertBefore(radar,_ag)}
 var banner=document.createElement('div');banner.id='oppBanner';banner.setAttribute('role','alert');
