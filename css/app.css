@@ -176,7 +176,7 @@ body{line-height:1.6;background:radial-gradient(900px 480px at 85% -10%,rgba(86,
 .card{border-radius:16px;border-color:var(--line);background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 45%,rgba(0,0,0,.16)),linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:0 10px 24px rgba(0,0,0,.35)}
 button,.btn,.seg button,.bottomnav button,.drawer input[type=search],.drawer select{min-height:44px}
 .btn,.seg button,.bottomnav button,.drawer input[type=search],.drawer select,.chip,.mode,.count,.unread,.zone,.decision,.volume{border-radius:10px!important}
-.btn{background:linear-gradient(180deg,#ffd97a,#e8b64c);color:#2e2003;border-color:#ffe1a1;box-shadow:0 4px 0 #8a5f08,0 10px 20px rgba(0,0,0,.35)}
+.btn{background:linear-gradient(165deg,#FDE68A 0%,#F6D365 30%,#E5A93B 62%,#C68422 100%);color:#1B1406;border-color:#FFE9A8;box-shadow:0 4px 0 #7A5208,0 12px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,248,220,.9),inset 0 -10px 16px rgba(122,82,8,.35)}
 .btn.ghost{background:linear-gradient(180deg,#14365c,#0b2340);color:var(--text);border-color:var(--line);box-shadow:0 4px 0 #04101f}
 .btn:hover,.btn:active,.agent:hover,.agent:active,.seg button:active,.bottomnav button:active{transform:none!important}
 .seg button[aria-pressed="true"],.bottomnav button[aria-pressed="true"]{background:linear-gradient(180deg,#ffd97a,#e8b64c);color:#2e2003;border-color:#ffe1a1}
