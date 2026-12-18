@@ -1,0 +1,13 @@
+/* Recommendations view — AI Studio Neon spec, 2026-12-18.
+   The recommendations tab reuses the signals list filtered to qualified
+   opportunities only; this file styles its banner and card accents.
+   No success-rate is shown anywhere: there is no documented record for one. */
+.reco-head{
+  align-items:center;gap:9px;margin:0 0 12px;padding:11px 14px;
+  border:1px solid var(--n-gold-border);border-radius:12px;
+  background:linear-gradient(135deg,rgba(246,211,101,.16),rgba(20,29,48,.35)),var(--n-panel);
+  color:var(--n-gold-text);font-weight:700;font-size:14px;line-height:1.6;
+}
+.reco-head:not([hidden]){display:flex}
+.reco-head .reco-ic{font-size:19px;line-height:1}
+#view-signals.reco-mode .lux{border-color:rgba(217,155,56,.55)}

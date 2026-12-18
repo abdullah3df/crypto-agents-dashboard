@@ -1,0 +1,36 @@
+/* Design tokens — AI Studio (Gemini 4 Neon) audited spec, 2026-12-18.
+   New components use --n-* variables so the legacy palette in app.css is untouched. */
+:root{
+  --n-canvas:#0B1020;
+  --n-canvas-top:#0E1629;
+  --n-card:#141D30;
+  --n-panel:#1B263B;
+  --n-panel-2:#1E2B42;
+  --n-line:#283550;
+  --n-line-2:#2E3E5C;
+  --n-gold-1:#FDE68A;
+  --n-gold-2:#F6D365;
+  --n-gold-3:#E5A93B;
+  --n-gold-4:#C68422;
+  --n-gold-border:#D99B38;
+  --n-gold-text:#F6C86E;
+  --n-on-gold:#1B1406;
+  --n-gold-grad:linear-gradient(135deg,#FDE68A,#F6D365 38%,#E5A93B 72%,#C68422);
+  --n-mint-1:#99F6E4;
+  --n-mint-2:#4ADEA8;
+  --n-mint-3:#2DD49F;
+  --n-mint-4:#10B981;
+  --n-on-mint:#06241B;
+  --n-mint-grad:linear-gradient(135deg,#99F6E4,#4ADEA8 45%,#2DD49F 75%,#10B981);
+  --n-chart-grad:linear-gradient(90deg,#38BDF8,#2DD4BF,#34D399);
+  --n-text:#F1F5F9;
+  --n-text-2:#CBD5E1;
+  --n-muted:#94A3B8;
+  --n-pos:#34D399;
+  --n-neg:#F87171;
+  --n-warn:#F59E0B;
+  --n-nav-glass:rgba(16,23,41,.88);
+  --n-font:'Cairo','IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+/* Latin numbers / pairs / percentages inside RTL text */
+.ltr-num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}

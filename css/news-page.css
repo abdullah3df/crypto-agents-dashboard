@@ -1,0 +1,62 @@
+/* News page — AI Studio Neon spec, 2026-12-18, with the designer's root fixes:
+   item 2: filter chips wrap (no horizontal scroll) and are >=48px tall;
+   item 3: news titles are isolated (unicode-bidi) and rendered with dir="auto". */
+.news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.news-title{
+  margin:0;font-size:29px;line-height:1.2;font-weight:800;font-family:var(--n-font);
+  background:linear-gradient(90deg,var(--n-gold-1),var(--n-gold-3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-bottom:7px;border-bottom:3px solid var(--n-gold-3);
+}
+.news-sort{display:inline-flex;align-items:center;gap:6px;color:var(--n-text-2);font-weight:700;font-size:14px;padding-bottom:9px;white-space:nowrap}
+.news-filters{display:flex;flex-wrap:wrap;overflow:visible;gap:8px;padding:2px 2px 12px}
+.news-filters button{
+  flex:0 1 auto;min-height:48px;padding:6px 16px;border-radius:10px;
+  border:1px solid var(--n-line-2);background:rgba(16,40,64,.85);
+  color:var(--n-text-2);font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer;
+}
+.news-filters button[aria-pressed="true"]{
+  background:var(--n-gold-grad);color:var(--n-on-gold);border-color:var(--n-gold-border);
+}
+.news-featured{
+  position:relative;display:block;width:100%;text-align:right;cursor:pointer;
+  border-radius:18px;padding:16px;margin-bottom:12px;color:var(--n-text);font-family:inherit;
+  border:1px solid var(--n-gold-border);
+  background:radial-gradient(340px 190px at 88% -10%,rgba(245,192,74,.35),transparent 62%),linear-gradient(135deg,rgba(246,211,101,.20),rgba(20,29,48,.4) 55%),var(--n-card);
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.news-featured .nf-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.coin-dot{
+  display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  font-weight:800;letter-spacing:.2px;flex:0 0 auto;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.4);
+}
+.coin-dot.lg{width:46px;height:46px}
+.coin-dot.sm{width:44px;height:44px}
+.nf-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;
+  border:1px solid rgba(245,192,74,.8);color:var(--n-gold-2);
+  font-weight:800;font-size:13.5px;background:rgba(0,0,0,.25);
+}
+.news-featured h3{margin:0 0 10px;font-size:17.5px;line-height:1.55;font-weight:800;color:#FDF3D0}
+.news-featured h3,.news-row h3{unicode-bidi:isolate}
+.nf-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--n-text-2);font-weight:700;font-size:13.5px}
+.nf-meta .pair{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:800;color:#fff}
+.nf-meta .sp{flex:1}
+.nf-book{border:0;background:transparent;color:var(--n-gold-2);padding:6px;cursor:pointer;line-height:0}
+.nf-book svg{width:20px;height:20px}
+.news-list{display:flex;flex-direction:column;gap:10px}
+.news-row{
+  display:flex;gap:12px;align-items:center;width:100%;min-height:92px;text-align:right;
+  font-family:inherit;color:var(--n-text);border-radius:16px;padding:13px 14px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(21,47,72,.92),rgba(10,27,44,.94));
+}
+.news-row h3{margin:0 0 6px;font-size:15px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-row .nr-meta{display:flex;align-items:center;gap:8px;color:var(--n-muted);font-weight:700;font-size:12.5px;flex-wrap:wrap}
+.nr-chip{display:inline-block;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:var(--n-text-2);font-size:12px;font-weight:700}
+.news-empty{padding:18px 14px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;color:var(--n-text-2);font-weight:700;text-align:center;line-height:1.7}
+@media(max-width:380px){
+  .news-title{font-size:26px}
+  .news-featured h3{font-size:16.5px}
+  .news-row h3{font-size:14.5px}
+}

@@ -1,0 +1,54 @@
+/* Floating 5-tab bottom dock — AI Studio Neon spec, 2026-12-18.
+   Layers over the legacy .bottomnav rules in app.css (higher specificity wins). */
+.bottomnav.nav5{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  height:70px;
+  padding:6px 8px;
+  gap:4px;
+  border-radius:22px;
+  background:var(--n-nav-glass);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--n-line-2);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+}
+.bottomnav.nav5 button{
+  position:relative;
+  min-width:54px;
+  min-height:56px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:4px 2px;
+  border:1px solid transparent;
+  border-radius:14px;
+  background:transparent;
+  box-shadow:none;
+  color:var(--n-text-2);
+  font-family:inherit;
+  cursor:pointer;
+}
+.bottomnav.nav5 .bn-ic{font-size:22px;line-height:1.1}
+.bottomnav.nav5 .bn-lb{font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap}
+.bottomnav.nav5 button[aria-pressed="true"]{
+  background:linear-gradient(180deg,rgba(246,211,101,.30),rgba(229,169,59,.16));
+  border-color:rgba(246,200,110,.55);
+  color:var(--n-gold-text);
+  box-shadow:0 0 18px rgba(229,169,59,.25);
+}
+.bottomnav.nav5 button[aria-pressed="true"] .bn-lb{font-weight:700}
+.bottomnav.nav5 .bn-dot{
+  position:absolute;
+  top:7px;
+  inset-inline-end:calc(50% - 17px);
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--n-gold-2);
+}
+@media(max-width:380px){
+  .bottomnav.nav5 .bn-lb{font-size:10px}
+  .bottomnav.nav5 button{min-width:0}
+}
