@@ -1,0 +1,23 @@
+/* Market overview card — Neon design language (tokens.css --n-* variables).
+   Data is LIVE only (Fear & Greed + CoinGecko global, see js/market.js);
+   no values are styled-in or hardcoded here. */
+.market-card{padding:14px 14px 12px;margin-bottom:12px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 45%,rgba(0,0,0,.16)),linear-gradient(180deg,var(--n-card),var(--n-canvas-top));border:1px solid var(--n-line);border-radius:16px}
+.mk-title{margin:0 0 10px;font-size:17px;font-weight:900;color:var(--n-gold-text)}
+.mk-state{color:var(--n-muted);font-weight:700;font-size:14px;padding:4px 0 2px}
+.mk-state.err{color:var(--n-neg)}
+.mk-item{background:var(--n-panel);border:1px solid var(--n-line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-label{font-size:13px;font-weight:700;color:var(--n-muted)}
+.mk-value{font-size:19px;font-weight:900;color:var(--n-text)}
+.mk-sub{font-size:13px;font-weight:700;color:var(--n-text-2)}
+.mk-fng{margin-bottom:9px}
+.mk-fng-line{display:flex;align-items:baseline;gap:10px}
+.mk-fng-value{font-size:30px;font-weight:950;line-height:1.05}
+.mk-fng-class{font-size:14px;font-weight:900}
+.mk-gauge{direction:ltr;position:relative;display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,#ef4444 0%,#f97316 28%,#facc15 50%,#4ade80 74%,#22c55e 100%);margin-top:8px}
+.mk-gauge-dot{position:absolute;top:50%;left:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--n-canvas);transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.55)}
+.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mk-wide{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+.mk-bar{margin-top:11px;border-radius:12px;padding:10px 12px;text-align:center;font-weight:950;font-size:15px}
+.mk-bar.up{background:var(--n-mint-grad);color:var(--n-on-mint)}
+.mk-bar.down{background:linear-gradient(135deg,#fca5a5,#f87171 45%,#ef4444 75%,#dc2626);color:#2a0606}
+@media(max-width:380px){.mk-value{font-size:17px}.mk-fng-value{font-size:26px}.mk-bar{font-size:14px}}
