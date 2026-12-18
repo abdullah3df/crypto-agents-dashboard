@@ -78,9 +78,6 @@ function signalCard(s){
 function render(){
  state.signals=(state.data.signals||[]).map(normalize);
  const now=berlinMinutes(),nx=nextAgent();
- $('#statSignals').textContent='📡 الإشارات: '+state.signals.length;
- $('#statNext').textContent='⏭️ التالي: '+nx.a.name+' '+nx.a.time+' (بعد '+Math.floor(nx.d/60)+'س '+(nx.d%60)+'د)';
- $('#statUpdated').textContent='🕒 آخر تحديث: '+fmtDate(state.data.updated_at);
  const ageH=(Date.now()-new Date(state.data.updated_at))/36e5;
  const banner=$('#banner');
  if(state.fallback){banner.className='banner show stale';banner.textContent='⚠️ تعذر جلب data.json — تعرض بيانات احتياطية صادقة حتى يعود الاتصال.'}
@@ -167,7 +164,6 @@ $('#criticalOnly').checked=state.critical;
 $('#criticalOnly').addEventListener('change',e=>{state.critical=e.target.checked;localStorage.setItem('criticalOnly',state.critical?'1':'0');toast(state.critical?'الحرجة فقط 🔔':'كل الإشعارات 🔔')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
 function tick(){$('#clock').textContent=new Intl.DateTimeFormat('ar',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}).format(new Date())}
-$('#museChar').innerHTML=charSVG('muse','#ffc94d');
 tick();setInterval(tick,1000);
 render();loadData();setInterval(loadData,60000);
 
@@ -177,7 +173,7 @@ render();loadData();setInterval(loadData,60000);
 'use strict';
 var CHAR={muse:['muse.webp','شخصية Muse القائد: تاج فوق الرأس ونجمة على الصدر والوجه واضح تماماً'],guardian:['halal.webp','مدقق الحلال والمخاطر: درع بعلامة صح بجانب الجسم والوجه واضح تماماً'],scout:['candles.webp','راصد الشموع: لوحة شموع بجانب الجسم والوجه واضح تماماً'],detective:['detective.webp','محقق العملة: عدسة مكبرة بجانب الجسم والوجه واضح تماماً'],reporter:['news.webp','محقق الأخبار: صحيفة وموجات إشارة بجانب الجسم والوجه واضح تماماً'],stocks:['stocks.webp','راصد الأسهم: لوحة رسم أسهم وحقيبة بجانب الجسم والوجه واضح تماماً'],hunter:['hunter.webp','صياد الفرص: هدف بجانب الجسم والوجه واضح تماماً']};
 charSVG=function(kind){var c=CHAR[kind]||CHAR.muse;return '<span class="charwrap"><img src="assets/agents/'+c[0]+'" alt="'+c[1]+'" width="512" height="512" decoding="async"><i class="eye e1"></i><i class="eye e2"></i><i class="mouth"></i></span>'};
-document.getElementById('museChar').innerHTML=charSVG('muse');
+var _mc=document.getElementById('museChar');if(_mc)_mc.innerHTML=charSVG('muse');
 var origCard=signalCard;
 signalCard=function(s){
  var lvl=String(s.volume_level||'').toLowerCase();
@@ -203,7 +199,7 @@ radar.innerHTML='<h3>📡 رادار الفرص — البحث عن فرصة</h3
  +'<div class="radar-body"><p id="radarText">جارٍ مسح إشارات الوكلاء…</p><span class="chip" id="notifyStatus">الإشعارات غير مفعلة</span></div>'
  +'<button type="button" class="btn" data-act="notify">🔔 تفعيل إشعارات الفرص</button>';
  
-hero.parentNode.insertBefore(radar,hero.nextSibling);
+if(hero){hero.parentNode.insertBefore(radar,hero.nextSibling)}else{var _ag=document.getElementById('agents');if(_ag)_ag.parentNode.insertBefore(radar,_ag)}
 var banner=document.createElement('div');banner.id='oppBanner';banner.setAttribute('role','alert');
 banner.innerHTML='<span class="msg" id="oppMsg"></span><button type="button" class="btn" data-act="tab" data-tab="signals">عرض الإشارات</button><button type="button" class="btn ghost" id="oppClose">✕</button>';
 var oldBanner=document.getElementById('banner');oldBanner.parentNode.insertBefore(banner,oldBanner.nextSibling);
