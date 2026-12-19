@@ -1,0 +1,11 @@
+/* Live price row on signal cards (v25) — matches the v24 navy/gold identity. */
+.live-price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px;padding:10px 12px;border:1px solid rgba(246,211,101,.35);border-radius:10px;background:rgba(246,211,101,.06)}
+.lp-label{display:flex;align-items:center;gap:6px;font-size:13px;color:#9FB6C9}
+.lp-dot{width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 6px #2ECC71;flex:none}
+.lp-price{font-size:24px;font-weight:800;line-height:1.1;background:linear-gradient(90deg,#FDE68A,#F6D365,#E5A93B);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;unicode-bidi:isolate}
+.lp-chg{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.lp-chg.up{background:#123B2A;color:#2ECC71}
+.lp-chg.down{background:#3B1212;color:#F87171}
+.lp-pnl{font-size:14px;font-weight:700}
+.lp-pnl.up{color:#2ECC71}
+.lp-pnl.down{color:#F87171}
