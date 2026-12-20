@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_at": "2026-12-19T13:20:00+01:00",
+  "updated_at": "2026-12-20T20:23:00+01:00",
   "signals": [
     {
       "id": "2026-12-19-0951-market-daily-update-watch",
@@ -382,7 +382,7 @@
       "current_condition": "صفقة اختبارية مفتوحة، إخبار عبدالله قبل البيع"
     }
   ],
-  "news": [
+  "news": [     {       "id": "2026-12-20-render-year4-emissions-start-news",       "created_at": "2026-12-20T20:23:00+01:00",       "category": "crypto",       "coin": "RENDER",       "title": "بدء سنة الانبعاثات الرابعة لشبكة Render بخفض الإصدار السنوي إلى 4.56 مليون عملة",       "summary": "بدأت اليوم 20 ديسمبر 2026 سنة الانبعاثات الرابعة لشبكة Render وفق المقترح المعتمد RNP-025، بخفض المخصص السنوي من 5.9 مليون إلى 4.56 مليون RENDER (نحو 23% أقل)، مع رفع تمويل مكافآت مشغلي العقد بنسبة 20% على شبكتي التصيير والحوسبة. السنة الجديدة تمتد حتى 19 ديسمبر 2027. هذا تنفيذ لتصويت أُقفل في 8 ديسمبر، وليس إعلاناً جديداً مفاجئاً.",       "source_name": "Render Network Foundation (RNP-025) via CryptoGov",       "source_url": "https://www.cryptogov.com/news/render-year-four-emissions-budget-node-rewards-december"     },     {       "id": "2026-12-20-hylo-auditor-downgrade-coindesk-news",       "created_at": "2026-12-20T20:23:00+01:00",       "category": "urgent",       "coin": "SOL",       "title": "CoinDesk: مدقق Hylo خفّض خطورة ثغرة التسعير قبل استغلالها بخمسة أشهر وخسارة 9.9 مليون دولار",       "summary": "نشرت CoinDesk في 19 ديسمبر 2026 أن شركة التدقيق Accretion Labs خفّضت تصنيف ثغرة تسعير في بروتوكول Hylo على Solana من منخفض إلى معلوماتي قبل خمسة أشهر من استغلالها في 11 ديسمبر، حين خسر مودعو Earn Pool نحو 9.9 مليون دولار خلال 12 ثانية عبر قروض فلاش، واعترفت الشركة لاحقاً بأن تقييمها كان خاطئاً. الحادثة تخص بروتوكول DeFi على الشبكة، وليست اختراقاً لشبكة Solana الأساسية نفسها.",       "source_name": "CoinDesk",       "source_url": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million"     },
     {
       "id": "2026-12-19-boj-rate-hike-1-5-news",
       "created_at": "2026-12-19T13:20:00+01:00",
