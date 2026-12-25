@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "updated_at": "2026-12-24T18:41:39+01:00",
+  "updated_at": "2026-12-25T13:03:00+01:00",
   "signals": [
     {
       "id": "2026-12-24-1841-market-daily-update-watch",
@@ -490,7 +490,7 @@
       "current_condition": "صفقة اختبارية مفتوحة، إخبار عبدالله قبل البيع"
     }
   ],
-  "news": [
+  "news": [     {       "id": "2026-12-25-btc-etf-281m-inflow-news",       "created_at": "2026-12-25T13:03:00+01:00",       "category": "crypto",       "coin": "BTC",       "title": "صناديق بيتكوين الفورية الأمريكية تستقطب 281.7 مليون دولار في ليلة عيد الميلاد",       "summary": "سجلت صناديق بيتكوين الفورية الأمريكية صافي تدفقات داخلة بقيمة 281.71 مليون دولار في جلسة 24 ديسمبر 2026، قادها صندوق Fidelity ‏(FBTC) بنحو 140.80 مليون دولار ثم صندوق BlackRock ‏(IBIT) بنحو 135.67 مليون دولار، بحسب بيانات SoSoValue التي نقلتها CoinGape، وأكدتها تغطية مستقلة نقلاً عن Farside بنفس الأرقام والتفصيل. يأتي ذلك بعد تدفق داخل صغير بقيمة 19.8 مليون دولار في 23 ديسمبر وخروج 216.6 و77.3 مليون دولار يومي 21 و22 ديسمبر، والأسواق الأمريكية مغلقة في 25 ديسمبر وتعود الاثنين 28 ديسمبر. هذه حقائق منشورة فقط وليست توصية أو ضماناً لاتجاه السعر.",       "source_name": "CoinGape (SoSoValue) / Cointelegraph via Farside",       "source_url": "https://coingape.com/markets/bitcoin-price-reclaims-50k-on-christmas-day-after-10-83b-options-expiry-more-recovery/"     },
     {
       "id": "2026-12-24-us-core-pce-3-4-news",
       "created_at": "2026-12-24T13:03:00+01:00",
