@@ -111,7 +111,7 @@ main{flex:1;width:100%;padding-block:28px 48px}.pg-t{font-size:36px;font-weight:
 .fld label{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
 .fld :is(input,select){width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);box-shadow:inset 0 2px 4px rgb(22 33 108/.08)}
 .others{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-@media(max-width:679px){.pickt{grid-template-columns:32px minmax(0,1fr) auto!important;gap:0 10px!important;padding-inline:14px!important}.pickt .who{font-size:17px!important}}
+@media(max-width:679px){.pickt{grid-template-columns:42px minmax(0,1fr) auto!important;gap:0 10px!important;padding-inline:14px!important}.pickt>b{font-size:30px!important}.pickt .who{font-size:17px!important}}
 @media(min-width:760px){.picks{grid-template-columns:repeat(3,minmax(0,1fr))}.pickt{grid-template-columns:auto minmax(0,1fr);align-content:center;gap:4px 14px}.pickt .amt{grid-column:2;text-align:start}.pickt .amt span:first-child{display:inline;margin-inline-end:8px}}
 .rest{display:grid;gap:12px;align-content:start}.rest h2{font-size:24px}
 </style>
@@ -335,10 +335,10 @@ const AGENTS=[
 {id:'hunt',key:'صياد الفرص',job:'رصد الفرص',time:'18:42',role:'يبحث عن أفضل الفرص.'}];
 /* names that agents write inside their own texts are shown as the job too */
 const NAMES=[[/مدقق الحلال(?: والمخاطر)?/g,'قسم فحص الحلال'],[/راصد الشموع(?:\s*\(وكيل[^)]*\))?/g,'قسم التحليل الفني'],[/محقق العملة/g,'قسم التحقق من العملات'],[/محقق الأخبار/g,'قسم تحليل الأخبار'],[/راصد الأسهم/g,'قسم رصد الأسهم'],[/صياد الفرص(?:\s*\(وكيل[^)]*\))?/g,'قسم رصد الفرص'],[/\bMuse\b/g,'الإشراف']];
-const KIND={opportunity:'فرصة',watch:'مراقبة',warning:'تحذير',alert:'تنبيه',danger:'خطر',paper_open:'صفقة مفتوحة',paper_close:'إغلاق ينتظر الموافقة',blocked:'ممنوعة',report:'تقرير',news:'خبر'};
+const KIND={opportunity:'فرصة',watch:'مراقبة',warning:'تحذير',alert:'تنبيه',danger:'خطر',paper_open:'صفقة مفتوحة',paper_close:'إغلاق ينتظر الموافقة',paper_closed:'صفقة مغلقة',blocked:'ممنوعة',report:'تقرير',news:'خبر'};
 const GROUP={opp:['فرص','تستحق المتابعة'],watch:['مراقبة','ننتظر الوقت المناسب'],warn:['تحذيرات','الأفضل الابتعاد الآن']};
 const MODE={quick:'صفقة سريعة',investment:'صفقة طويلة المدة',watch:'مراقبة فقط',stocks:'أسهم'};
-const DO={enter_paper:'ادخل الآن، صفقة اختبارية',wait:'انتظر، لا تشترِ الآن',hold_paper:'احتفظ، ولا تبع الآن',no_entry:'ممنوع الدخول',exit_paper_after_approval:'حان وقت الخروج، بعد موافقة عبدالله',watch:'راقب فقط'};
+const DO={enter_paper:'ادخل الآن، صفقة اختبارية',wait:'انتظر، لا تشترِ الآن',hold_paper:'احتفظ، ولا تبع الآن',no_entry:'ممنوع الدخول',exit_paper_after_approval:'حان وقت الخروج، بعد موافقة عبدالله',closed:'أُغلقت الصفقة',watch:'راقب فقط'};
 const FIELD={
 entry_zone:['الدخول','الدخول: السعر أو الشرط الذي يبدأ عنده الشراء الاختباري.'],
 exit_zone:['الخروج','الخروج: السعر الذي ننهي عنده الصفقة ونأخذ الربح.'],
@@ -445,7 +445,7 @@ function brief(v){
  v=String(v??'');if(blank(v)||/^\s*(غير محدد|يحدد)/.test(v))return 'لم يُحدد بعد';if(/لا دخول/.test(v))return 'لا دخول الآن';if(v.length<=30)return rich(v);
  const m=v.match(/(فوق|تحت)?\s*(\$[\d.,]*\d(?:\s?[–-]\s?\$?[\d.,]*\d)?)/);return m?(m[1]?m[1]+' ':'')+rich(m[2]):'مكتوب في الداخل';
 }
-const stateOf=s=>({enter_paper:'جاهزة للدخول',hold_paper:'الصفقة مفتوحة',no_entry:'ممنوعة',exit_paper_after_approval:'تنتظر الموافقة'})[s._do]||(s._g==='warn'?'خطر قائم':s.coin==='MARKET'?'متابعة يومية':'ننتظر الشرط');
+const stateOf=s=>({enter_paper:'جاهزة للدخول',hold_paper:'الصفقة مفتوحة',no_entry:'ممنوعة',exit_paper_after_approval:'تنتظر الموافقة',closed:'أُغلقت'})[s._do]||(s._g==='warn'?'خطر قائم':s.coin==='MARKET'?'متابعة يومية':'ننتظر الشرط');
 function mini(s){
  const market=s.coin==='MARKET',ti=s._title,[c,i,l]=halalOf(s.halal_status),hg=c==='ask'?'--warn-g':c==='bad'?'--stop-g':'--opp-g';
  const gauge=(l,v,k)=>v==null||isNaN(v)?`<span>${l}: <b>لم تُعطَ درجة</b></span>`:`<span>${l}: <b>${num(+v)} من 100</b><i style="--v:${Math.max(0,Math.min(100,+v))}%;--k:var(${k})"></i></span>`,rk=s.risk_score<34?'--opp':s.risk_score<67?'--warn':'--stop';
@@ -466,6 +466,8 @@ const berlin=()=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/
 const mins=t=>{const [h,m]=t.split(':');return h*60+ +m};
 function render(anim=true){
  st.list=(st.data.signals||[]).map(norm);
+   const lw={};st.list.forEach(s=>{if(s.coin&&s.coin!=='MARKET'&&s._g==='warn'){const t=+new Date(s.created_at);if(!(s.coin in lw)||t>lw[s.coin])lw[s.coin]=t}});
+  st.list.forEach(s=>{if(s._g==='opp'&&lw[s.coin]!=null&&+new Date(s.created_at)<lw[s.coin]){s._g='warn';s._do='no_entry'}});
  const P=pool(),L=P.filter(s=>!st.group||s._g===st.group),c=g=>P.filter(s=>s._g===g).length,o=st.list.filter(s=>s._g==='opp').length;
  $('#headline').textContent=!st.list.length?'لا إشارات بعد':o?count(o,'فرصة واحدة','فرصتان','فرص','فرصة')+(o===2?' تستحقان المتابعة الآن':' تستحق المتابعة الآن'):'لا توجد فرصة جاهزة، ننتظر';
  $('#picks').innerHTML=Object.entries(GROUP).map(([g,x])=>{const a=P.filter(s=>s._g===g),f=a[0],pr=f&&f.coin!=='MARKET'&&priceOf(f._p.price)>0;return `<button type="button" class="pickt tilt ${g}" data-act="group" data-v="${g}" aria-pressed="${st.group===g}"><b>${a.length}</b><span><span>${x[0]}، ${x[1]}</span><span class="who">${f?`<bdi>${esc(f._name)}</bdi>`:'لا شيء الآن'}</span>${a.length>1?`<span>و${count(a.length-1,'إشارة أخرى','إشارتان أخريان','إشارات أخرى','إشارة أخرى')}</span>`:''}</span>${pr?`<span class="amt"><span>السعر</span>${brief(String(f._p.price).match(/\$[\d.,]*\d/)[0])}</span>`:''}</button>`}).join('');
